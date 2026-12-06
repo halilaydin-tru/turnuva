@@ -43,4 +43,16 @@ export const MATCHES = [
   { n: 9, g: 1, d: '2026-12-12', t: '21:00', h: 'Hacılar United', a: 'Lojistiko Madrid', s: null },
   { n: 10, g: 2, d: '2026-12-13', t: '18:00', h: 'Haramboll FC', a: 'Mathcelona', s: null },
   { n: 11, g: 3, d: '2026-12-13', t: '19:00', h: 'AI Madrid', a: 'Gama Spor', s: null },
-  { n: 12, g: 3,
+  { n: 12, g: 3, d: '2026-12-13', t: '20:00', h: 'Körfez Spor', a: 'Ottoman', s: null },
+  { n: 13, g: 1, d: '2026-12-13', t: '21:00', h: 'Turizm 61 FK', a: 'Hacılar United', s: null },
+  // Saha bulundukça bu sırayla oynanacak
+  { n: 14, g: 2, d: null, t: null, h: 'Alkolik Bilbao', a: 'Haramboll FC', s: null },
+  { n: 15, g: 1, d: null, t: null, h: 'Lojistiko Madrid', a: 'Texas', s: null },
+  { n: 16, g: 3, d: null, t: null, h: 'Ottoman', a: 'Gama Spor', s: null },
+  { n: 17, g: 2, d: null, t: null, h: 'Gökbörü', a: 'Mathcelona', s: null },
+  { n: 18, g: 3, d: null, t: null, h: 'Körfez Spor', a: 'AI Madrid', s: null },
+]
+
+// Eleme maçları: format açıklanınca buraya ekle. Örnek:
+// { lab: 'Çeyrek final 1', d: '2026-12-20', t: '18:00', h: 'Texas', a: 'Ottoman', s: null, sc: [] },
+export const KO = []
