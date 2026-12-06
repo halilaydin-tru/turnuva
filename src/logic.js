@@ -1,0 +1,83 @@
+import { TEAMS, POOL, MATCHES, KO } from './data.js'
+import { LOGOS } from './logos.js'
+
+export const INFO = {}
+POOL.forEach(([n, c, logo]) => (INFO[n] = { g: null, c, logo: logo ? (LOGOS[logo] || logo) : undefined }))
+Object.entries(TEAMS).forEach(([g, list]) => list.forEach(([n, c, logo]) => (INFO[n] = { g, c: c || INFO[n]?.c, logo: logo || INFO[n]?.logo })))
+export const ALL_TEAMS = [...new Set([...POOL.map(t => t[0]), ...Object.values(TEAMS).flat().map(t => t[0])])]
+export const drawDone = Object.values(TEAMS).some(l => l.length)
+
+const DAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi']
+const MON = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']
+export const toDate = (s, t = '00:00') => {
+  const [y, m, d] = s.split('-').map(Number), [h, mi] = t.split(':').map(Number)
+  return new Date(y, m - 1, d, h, mi)
+}
+export const longDate = s => { if (!s) return 'Tarih açıklanacak'; const x = toDate(s); return `${x.getDate()} ${MON[x.getMonth()]} ${DAYS[x.getDay()]}` }
+export const shortDate = s => { if (!s) return 'Tarih açıklanacak'; const x = toDate(s); return `${x.getDate()} ${MON[x.getMonth()]}` }
+export const key = m => (m.d || '9999-99-99') + (m.t || '99:99') + String(m.n || 0).padStart(3, '0')
+export const gl = g => `${g}. Grup`
+export const matchLabel = m => m.lab || `${gl(m.g)} · ${m.n}. maç`
+export function table(g) {
+  const rows = TEAMS[g].map(([n]) => ({ n, o: 0, w: 0, dr: 0, l: 0, f: 0, a: 0, form: [] }))
+  const by = Object.fromEntries(rows.map(r => [r.n, r]))
+  MATCHES.filter(m => m.g == g && m.s).sort((x, y) => key(x).localeCompare(key(y))).forEach(m => {
+    const H = by[m.h], A = by[m.a]
+    if (!H || !A) return
+    const [x, y] = m.s
+    H.o++; A.o++; H.f += x; H.a += y; A.f += y; A.a += x
+    if (x > y) { H.w++; A.l++; H.form.push('G'); A.form.push('M') }
+    else if (x < y) { A.w++; H.l++; A.form.push('G'); H.form.push('M') }
+    else { H.dr++; A.dr++; H.form.push('B'); A.form.push('B') }
+  })
+  rows.forEach(r => { r.p = r.w * 3 + r.dr; r.av = r.f - r.a })
+  return rows.sort((x, y) => y.p - x.p || y.av - x.av || y.f - x.f || x.n.localeCompare(y.n, 'tr'))
+}
+
+export const groupDone = g => { const ms = MATCHES.filter(m => m.g == g); return ms.length > 0 && ms.every(m => m.s) }
+export const winner = k => (k && k.s && k.h && k.a && k.s[0] !== k.s[1] ? (k.s[0] > k.s[1] ? k.h : k.a) : null)
+export const knockout = () => KO
+const allMatches = () => [...MATCHES.map(m => ({ ...m, lab: matchLabel(m) })), ...KO.filter(k => k.h && k.a)]
+
+export function scorers() {
+  const c = {}
+  MATCHES.concat(KO).forEach(m => (m.sc || []).forEach(([n, t]) => { const k = n + '|' + t; c[k] = (c[k] || 0) + 1 }))
+  return Object.entries(c).map(([k, g]) => { const [n, t] = k.split('|'); return { n, t, g } })
+    .sort((x, y) => y.g - x.g || x.n.localeCompare(y.n, 'tr'))
+}
+
+export function boardMatch() {
+  const all = allMatches()
+  const next = all.filter(m => !m.s && m.d).sort((x, y) => key(x).localeCompare(key(y)))[0]
+  const last = all.filter(m => m.s).sort((x, y) => key(y).localeCompare(key(x)))[0]
+  return { m: next || last, isNext: !!next }
+}
+
+export function stats() {
+  const pl = MATCHES.filter(m => m.s)
+  const goals = pl.reduce((s, m) => s + m.s[0] + m.s[1], 0)
+  return {
+    teams: ALL_TEAMS.length, played: pl.length, total: MATCHES.length, goals,
+    avg: pl.length ? (goals / pl.length).toFixed(1).replace('.', ',') : '0',
+  }
+}
+
+// Bir takımın tüm maçları, istatistikleri ve golcüleri
+export function teamReport(n) {
+  const all = allMatches().filter(m => m.h === n || m.a === n)
+  const played = all.filter(m => m.s).sort((x, y) => key(y).localeCompare(key(x)))
+  const upcoming = all.filter(m => !m.s).sort((x, y) => key(x).localeCompare(key(y)))
+  const st = { o: 0, w: 0, d: 0, l: 0, f: 0, a: 0 }
+  const goals = {}
+  played.forEach(m => {
+    const home = m.h === n, us = home ? m.s[0] : m.s[1], them = home ? m.s[1] : m.s[0]
+    st.o++; st.f += us; st.a += them
+    if (us > them) st.w++; else if (us < them) st.l++; else st.d++
+    ;(m.sc || []).filter(x => x[1] === n).forEach(([p]) => (goals[p] = (goals[p] || 0) + 1))
+  })
+  const g = INFO[n]?.g
+  let pos = null
+  if (g && TEAMS[g]?.length) { const t = table(g); const i = t.findIndex(r => r.n === n); if (i >= 0) pos = { g, i: i + 1, p: t[i].p } }
+  const scorers = Object.entries(goals).map(([p, c]) => ({ p, c })).sort((a, b) => b.c - a.c || a.p.localeCompare(b.p, 'tr'))
+  return { played, upcoming, st, scorers, pos, group: g }
+}
