@@ -1,4 +1,4 @@
-// TEST DOSYASI - denemeden sonra asıl data.js'yi geri yükle
+// Son güncelleme: 7 Aralık 2026
 // ================== TURNUVA VERİSİ ==================
 // Skor girmek için ilgili maçın s alanını [ev, deplasman] yap.
 // Golcüler: sc: [["İsim", "Takım"], ...]
@@ -32,7 +32,7 @@ export const TEAMS = {
 
 // n: maç numarası · g: grup · d: tarih · t: saat · s: skor (null = oynanmadı)
 export const MATCHES = [
-  { n: 1, g: 3, d: '2026-12-09', t: '21:00', h: 'Gama Spor', a: 'Körfez Spor', s: [2, 1], sc: [['Test Oyuncu', 'Gama Spor'], ['Test Oyuncu', 'Gama Spor'], ['Deneme Oyuncu', 'Körfez Spor']] },
+  { n: 1, g: 3, d: '2026-12-09', t: '21:00', h: 'Gama Spor', a: 'Körfez Spor', s: null },
   { n: 2, g: 1, d: '2026-12-10', t: '18:00', h: 'Hacılar United', a: 'Texas', s: null },
   { n: 3, g: 1, d: '2026-12-10', t: '19:00', h: 'Turizm 61 FK', a: 'Lojistiko Madrid', s: null },
   { n: 4, g: 2, d: '2026-12-10', t: '20:00', h: 'Alkolik Bilbao', a: 'Gökbörü', s: null },
