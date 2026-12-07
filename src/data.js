@@ -1,4 +1,4 @@
-// Son güncelleme: 7 Aralık 2026
+// Son güncelleme: 7 Aralık 2026 · yeni fikstür
 // ================== TURNUVA VERİSİ ==================
 // Skor girmek için ilgili maçın s alanını [ev, deplasman] yap.
 // Golcüler: sc: [["İsim", "Takım"], ...]
@@ -32,25 +32,24 @@ export const TEAMS = {
 
 // n: maç numarası · g: grup · d: tarih · t: saat · s: skor (null = oynanmadı)
 export const MATCHES = [
-  { n: 1, g: 3, d: '2026-12-09', t: '21:00', h: 'Gama Spor', a: 'Körfez Spor', s: null },
-  { n: 2, g: 1, d: '2026-12-10', t: '18:00', h: 'Hacılar United', a: 'Texas', s: null },
-  { n: 3, g: 1, d: '2026-12-10', t: '19:00', h: 'Turizm 61 FK', a: 'Lojistiko Madrid', s: null },
-  { n: 4, g: 2, d: '2026-12-10', t: '20:00', h: 'Alkolik Bilbao', a: 'Gökbörü', s: null },
-  { n: 5, g: 3, d: '2026-12-11', t: '21:00', h: 'AI Madrid', a: 'Ottoman', s: null },
-  { n: 6, g: 1, d: '2026-12-12', t: '18:00', h: 'Turizm 61 FK', a: 'Texas', s: null },
-  { n: 7, g: 2, d: '2026-12-12', t: '19:00', h: 'Gökbörü', a: 'Haramboll FC', s: null },
-  { n: 8, g: 2, d: '2026-12-12', t: '20:00', h: 'Mathcelona', a: 'Alkolik Bilbao', s: null },
-  { n: 9, g: 1, d: '2026-12-12', t: '21:00', h: 'Hacılar United', a: 'Lojistiko Madrid', s: null },
-  { n: 10, g: 2, d: '2026-12-13', t: '18:00', h: 'Haramboll FC', a: 'Mathcelona', s: null },
-  { n: 11, g: 3, d: '2026-12-13', t: '19:00', h: 'AI Madrid', a: 'Gama Spor', s: null },
-  { n: 12, g: 3, d: '2026-12-13', t: '20:00', h: 'Körfez Spor', a: 'Ottoman', s: null },
-  { n: 13, g: 1, d: '2026-12-13', t: '21:00', h: 'Turizm 61 FK', a: 'Hacılar United', s: null },
-  // Saha bulundukça bu sırayla oynanacak
-  { n: 14, g: 2, d: null, t: null, h: 'Alkolik Bilbao', a: 'Haramboll FC', s: null },
-  { n: 15, g: 1, d: null, t: null, h: 'Lojistiko Madrid', a: 'Texas', s: null },
-  { n: 16, g: 3, d: null, t: null, h: 'Ottoman', a: 'Gama Spor', s: null },
-  { n: 17, g: 2, d: null, t: null, h: 'Gökbörü', a: 'Mathcelona', s: null },
-  { n: 18, g: 3, d: null, t: null, h: 'Körfez Spor', a: 'AI Madrid', s: null },
+  { n: 1, g: 2, d: '2026-12-08', t: '21:00', h: 'Mathcelona', a: 'Alkolik Bilbao', s: null },
+  { n: 2, g: 3, d: '2026-12-09', t: '21:00', h: 'Körfez Spor', a: 'AI Madrid', s: null },
+  { n: 3, g: 2, d: '2026-12-10', t: '18:00', h: 'Alkolik Bilbao', a: 'Gökbörü', s: null },
+  { n: 4, g: 3, d: '2026-12-10', t: '19:00', h: 'Ottoman', a: 'Gama Spor', s: null },
+  { n: 5, g: 1, d: '2026-12-10', t: '20:00', h: 'Hacılar United', a: 'Lojistiko Madrid', s: null },
+  { n: 6, g: 2, d: '2026-12-11', t: '21:00', h: 'Haramboll FC', a: 'Mathcelona', s: null },
+  { n: 7, g: 3, d: '2026-12-12', t: '18:00', h: 'Gama Spor', a: 'Körfez Spor', s: null },
+  { n: 8, g: 1, d: '2026-12-12', t: '19:00', h: 'Turizm 61 FK', a: 'Lojistiko Madrid', s: null },
+  { n: 9, g: 1, d: '2026-12-12', t: '20:00', h: 'Hacılar United', a: 'Texas', s: null },
+  { n: 10, g: 3, d: '2026-12-13', t: '19:00', h: 'AI Madrid', a: 'Ottoman', s: null },
+  { n: 11, g: 2, d: '2026-12-13', t: '20:00', h: 'Gökbörü', a: 'Haramboll FC', s: null },
+  { n: 12, g: 1, d: '2026-12-14', t: '21:00', h: 'Turizm 61 FK', a: 'Texas', s: null },
+  { n: 13, g: 3, d: '2026-12-15', t: '18:00', h: 'Körfez Spor', a: 'Ottoman', s: null },
+  { n: 14, g: 2, d: '2026-12-15', t: '19:00', h: 'Gökbörü', a: 'Mathcelona', s: null },
+  { n: 15, g: 2, d: '2026-12-15', t: '20:00', h: 'Alkolik Bilbao', a: 'Haramboll FC', s: null },
+  { n: 16, g: 3, d: '2026-12-16', t: '18:00', h: 'AI Madrid', a: 'Gama Spor', s: null },
+  { n: 17, g: 1, d: '2026-12-16', t: '19:00', h: 'Turizm 61 FK', a: 'Hacılar United', s: null },
+  { n: 18, g: 1, d: '2026-12-16', t: '20:00', h: 'Lojistiko Madrid', a: 'Texas', s: null },
 ]
 
 // Eleme maçları: format açıklanınca buraya ekle. Örnek:
