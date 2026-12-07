@@ -214,7 +214,7 @@ function GroupTable({ g }) {
         <div className="lr lh" role="row">
           <span role="columnheader">#</span><span role="columnheader" className="lname">Takım</span>
           <span role="columnheader" title="Oynanan">O</span><span role="columnheader" title="Galibiyet" className="hs">G</span><span role="columnheader" title="Beraberlik" className="hs">B</span><span role="columnheader" title="Mağlubiyet" className="hs">M</span>
-          <span role="columnheader" title="Atılan:Yenilen" className="hs2">Gol</span><span role="columnheader" title="Averaj">Av</span><span role="columnheader" title="Son maçlar" className="hs2">Form</span><span role="columnheader">P</span>
+          <span role="columnheader" title="Atılan gol" className="hs2">AG</span><span role="columnheader" title="Yenilen gol" className="hs2">YG</span><span role="columnheader" title="Averaj">Av</span><span role="columnheader" title="Son maçlar" className="hs2">Form</span><span role="columnheader">P</span>
         </div>
         <LayoutGroup>
           {rows.map((r, i) => (
@@ -222,7 +222,7 @@ function GroupTable({ g }) {
               <span className="pos">{i + 1}</span>
               <TeamLink name={r.n} className="lname tn"><Crest name={r.n} /><span>{r.n}</span></TeamLink>
               <span className="num">{r.o}</span><span className="num hs">{r.w}</span><span className="num hs">{r.dr}</span><span className="num hs">{r.l}</span>
-              <span className="num hs2">{r.f}:{r.a}</span>
+              <span className="num hs2">{r.f}</span><span className="num hs2">{r.a}</span>
               <span className="num">{r.av > 0 ? '+' : ''}{r.av}</span>
               <span className="fm hs2">{r.form.length ? r.form.slice(-3).map((f, j) => <i key={j} style={{ background: FC[f] }} title={FN[f]}>{f}</i>) : <em>–</em>}</span>
               <span className="pt">{r.p}</span>
