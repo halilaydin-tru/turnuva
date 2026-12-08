@@ -294,8 +294,16 @@ html{overflow-x:clip}
 .lr .fm{display:flex;gap:4px;justify-content:center;margin:0}
 .lr .fm em{color:var(--mute);font-style:normal}
 .lr .pt{font-size:26px}
-.lr.first .pos{color:#2a1d05;background:linear-gradient(160deg,var(--gold2),#c89a4a);border:0}
-.lr.first .pt{color:var(--gold2)}
+.lr .pos{border-radius:50%}
+.lr.qf .pos{color:#04150c;background:radial-gradient(circle at 35% 30%,#7ff0b6,#22a565 70%);border:0;box-shadow:0 0 16px rgba(34,165,101,.45)}
+.lr.po .pos{color:#2a1302;background:radial-gradient(circle at 35% 30%,#ffc27a,#f07a1a 70%);border:0;box-shadow:0 0 16px rgba(240,122,26,.45)}
+.lr.po4 .pos{color:#f59a45;border:2px dashed #f07a1a}
+.lr.qf{box-shadow:inset 3px 0 0 #22a565}
+.lr.po{box-shadow:inset 3px 0 0 #f07a1a}
+.lg .dot{border-radius:50%!important;width:14px!important;height:14px!important}
+.lg .dot.qf{background:#22a565}
+.lg .dot.po{background:#f07a1a}
+.lg .dot.po4{border:2px dashed #f07a1a;background:transparent}
 @media(max-width:900px){.lr{grid-template-columns:2.6rem minmax(0,1fr) repeat(4,2.4rem) 3rem 3rem}.hs2{display:none!important}.lr{padding-inline:14px}}
 @media(max-width:560px){.lr{grid-template-columns:2.4rem minmax(0,1fr) 2.2rem 2.6rem 3rem;gap:4px;padding:10px 12px}.lr .hs{display:none!important}.lr .tn{gap:10px;font-size:15px;white-space:normal}.lr .tn svg{width:32px}.lr .num{font-size:18px}.lr .pt{font-size:22px}.gt .hd{padding:16px}}
 @media(min-width:561px){.groups .lr .hs{display:block}}
