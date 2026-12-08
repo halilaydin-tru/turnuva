@@ -333,3 +333,73 @@ html{overflow-x:clip}
 .bench .bp i{font-style:normal;font-size:11px;color:var(--gold2)}
 @media(max-width:420px){.pp{width:116px;margin-left:-58px;margin-top:-31px}.pp .shirt{width:40px;height:40px}.pp .shirt b{font-size:17px}.pp .shirt b.ini{font-size:13px}.pp .pn{font-size:11px;padding:2px 6px}}
 .pp .shirt b.ini{font-family:Unbounded,sans-serif;font-size:14px;letter-spacing:.02em}
+
+/* ---- Gol krallığı ---- */
+.gk-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.6fr);gap:12px;margin-bottom:18px}
+.gk-strip>div,.gk-team{border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center}
+.gk-strip b{font-size:34px;line-height:1;color:#fff}
+.gk-strip span{font-size:12px;color:var(--mute);font-weight:700;margin-top:4px}
+.gk-team{flex-direction:row!important;align-items:center;gap:12px;text-align:left;color:inherit;font:inherit;cursor:pointer;border:1px solid var(--line)}
+.gk-team svg{width:40px;flex:none}
+.gk-team b{display:block;font-size:16px!important;font-family:Manrope,sans-serif;font-weight:800}
+.gk-team small{font-size:12px;color:var(--mute);font-weight:700}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:14px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tc) 65%,#fff),var(--tc) 60%,color-mix(in srgb,var(--tc) 60%,#000));border:2px solid rgba(255,255,255,.85);box-shadow:0 8px 20px -6px color-mix(in srgb,var(--tc) 70%,transparent)}
+.av.big{width:84px;height:84px;font-size:26px;border-width:3px}
+.king{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;width:100%;overflow:hidden;border-radius:28px;padding:28px 32px;margin-bottom:16px;text-align:left;color:inherit;font:inherit;cursor:pointer;border:0;
+  background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--tc) 45%,transparent),transparent 55%),linear-gradient(135deg,#1d1a14,#0d0d10 60%);box-shadow:0 0 0 1px rgba(232,194,122,.35),0 40px 90px -30px rgba(232,194,122,.35)}
+.k-bg{position:absolute;right:-40px;top:50%;transform:translateY(-50%) rotate(-8deg);width:320px;opacity:.13;filter:saturate(1.2);pointer-events:none}
+.k-bg svg{width:100%}
+.k-rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 85% 50%,rgba(232,194,122,.06) 0 6deg,transparent 6deg 18deg);mask:radial-gradient(60% 90% at 85% 50%,#000,transparent);pointer-events:none}
+.k-main{position:relative;display:grid;gap:16px;min-width:0}
+.k-tag{display:inline-flex;align-items:center;gap:8px;width:max-content;padding:6px 12px 6px 10px;border-radius:999px;background:linear-gradient(160deg,var(--gold2),#c89a4a);color:#2a1d05;font-weight:900;font-size:13px;box-shadow:0 8px 24px -6px rgba(232,194,122,.6)}
+.k-who{display:flex;align-items:center;gap:16px;min-width:0}
+.k-name{display:block;font-family:Unbounded,sans-serif;font-size:clamp(22px,3.4vw,34px);line-height:1.1;letter-spacing:-.01em}
+.k-team{display:flex;align-items:center;gap:8px;margin-top:8px;color:#d9d5cc;font-weight:700;font-size:14px}
+.k-team svg{width:24px}
+.k-avg{font-size:13px;font-weight:700;color:var(--gold)}
+.k-goals{position:relative;text-align:center;line-height:.85}
+.k-goals b{display:block;font-size:clamp(96px,14vw,160px);background:linear-gradient(180deg,#fff7dc,var(--gold) 55%,#9c7428);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 30px rgba(232,194,122,.35))}
+.k-goals span{font-family:Unbounded,sans-serif;font-size:14px;font-weight:800;color:var(--gold2);letter-spacing:.2em;text-transform:uppercase}
+.gk-pod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.pm{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 14px 18px;border-radius:22px;overflow:hidden;color:inherit;font:inherit;cursor:pointer;text-align:center;border:1px solid var(--line2);
+  background:radial-gradient(100% 80% at 50% 0%,color-mix(in srgb,var(--tc) 30%,transparent),transparent 70%),rgba(20,20,24,.7)}
+.pm .medal{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#1b1b1b;font-weight:900}
+.pm.gold .medal{background:radial-gradient(circle at 35% 30%,#fff3c4,#e8c27a 60%,#9c7428)}
+.pm.silver .medal{background:radial-gradient(circle at 35% 30%,#fff,#c9ccd3 60%,#7b808a)}
+.pm.bronze .medal{background:radial-gradient(circle at 35% 30%,#ffd9b3,#cd8a4f 60%,#7a4a22)}
+.pm.silver{box-shadow:0 0 0 1px rgba(201,204,211,.35)}
+.pm.bronze{box-shadow:0 0 0 1px rgba(205,138,79,.35)}
+.pm .av{width:64px;height:64px;font-size:20px}
+.pm-n{font-weight:800;font-size:16px;line-height:1.2;margin-top:4px}
+.pm-t{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);font-weight:700}
+.pm-t svg{width:18px}
+.pm-g{margin-top:4px;font-size:13px;font-weight:800;color:var(--mute)}
+.pm-g b{font-size:40px;color:#fff;margin-right:2px}
+.gk-list{display:grid;border-radius:22px;padding:6px;overflow:hidden}
+.gr{display:grid;grid-template-columns:2.2rem auto minmax(0,1fr) auto 2.6rem;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;color:inherit;font:inherit;text-align:left;cursor:pointer;background:none;border:0;border-bottom:1px solid var(--line)}
+.gr:last-child{border-bottom:0}
+.gr:hover{background:rgba(255,255,255,.04)}
+.gr .av{width:40px;height:40px;font-size:12px}
+.gr-r{font-size:20px;color:var(--mute);text-align:center}
+.gr-n{min-width:0}
+.gr-n b{display:block;font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr-n small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);font-weight:700}
+.gr-n small svg{width:16px}
+.gr-balls{display:flex;gap:2px;font-size:13px}
+.gr-balls i{font-style:normal}
+.gr-g{font-size:26px;text-align:right;color:var(--gold2)}
+@media(max-width:700px){
+  .gk-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.gk-team{grid-column:1/-1}
+  .gk-strip b{font-size:26px}.gk-strip>div{padding:12px}
+  .king{grid-template-columns:minmax(0,1fr);padding:22px 20px;gap:6px}
+  .k-goals{position:absolute;right:18px;top:16px}
+  .k-goals b{font-size:88px}
+  .k-who{gap:12px}.av.big{width:64px;height:64px;font-size:20px}
+  .k-bg{width:220px;right:-60px;top:auto;bottom:-40px;transform:rotate(-8deg)}
+  .gr{grid-template-columns:1.8rem auto minmax(0,1fr) 2.2rem;gap:10px}.gr-balls{display:none}
+  .pm .av{width:54px;height:54px;font-size:17px}.pm-g b{font-size:32px}
+}
+.gk-strip,.king,.gk-pod,.gk-list{max-width:980px}
+.av.logo{background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
+.av.logo svg{width:100%;height:100%;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
