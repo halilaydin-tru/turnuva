@@ -1,4 +1,4 @@
-// Son güncelleme: 8 Aralık 2026 · 12 takımın kadrosu
+// Son güncelleme: 8 Aralık 2026 · 1. maç sonucu: Körfez Spor 5-13 AI Madrid
 // ================== TURNUVA VERİSİ ==================
 // Skor girmek için ilgili maçın s alanını [ev, deplasman] yap.
 // Golcüler: sc: [["İsim", "Takım"], ...]
@@ -32,7 +32,8 @@ export const TEAMS = {
 
 // n: maç numarası · g: grup · d: tarih · t: saat · s: skor (null = oynanmadı)
 export const MATCHES = [
-  { n: 1, g: 3, d: '2026-12-08', t: '21:00', h: 'Körfez Spor', a: 'AI Madrid', s: null },
+  { n: 1, g: 3, d: '2026-12-08', t: '21:00', h: 'Körfez Spor', a: 'AI Madrid', s: [5, 13],
+    sc: [['Mert Dedeoğlu', 'Körfez Spor'], ['Mahamat Goni', 'Körfez Spor'], ['Mahamat Goni', 'Körfez Spor'], ['Mahamat Goni', 'Körfez Spor'], ['Mahamat Goni', 'Körfez Spor'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Melih Kaymakçı', 'AI Madrid'], ['Melih Kaymakçı', 'AI Madrid'], ['Melih Kaymakçı', 'AI Madrid'], ['Melih Kaymakçı', 'AI Madrid'], ['Arda Şen', 'AI Madrid'], ['Mustafa Akyazıcı', 'AI Madrid']] },
   { n: 2, g: 2, d: '2026-12-09', t: '21:00', h: 'Mathcelona', a: 'Alkolik Bilbao', s: null },
   { n: 3, g: 1, d: '2026-12-10', t: '18:00', h: 'Hacılar United', a: 'Lojistiko Madrid', s: null },
   { n: 4, g: 3, d: '2026-12-10', t: '19:00', h: 'Ottoman', a: 'Gama Spor', s: null },
