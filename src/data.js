@@ -1,4 +1,4 @@
-// Son güncelleme: 7 Aralık 2026 · 8-9 Aralık maçları yer değişti
+// Son güncelleme: 8 Aralık 2026 · 10 Aralık 18.00/20.00 maçları yer değişti
 // ================== TURNUVA VERİSİ ==================
 // Skor girmek için ilgili maçın s alanını [ev, deplasman] yap.
 // Golcüler: sc: [["İsim", "Takım"], ...]
@@ -34,9 +34,9 @@ export const TEAMS = {
 export const MATCHES = [
   { n: 1, g: 3, d: '2026-12-08', t: '21:00', h: 'Körfez Spor', a: 'AI Madrid', s: null },
   { n: 2, g: 2, d: '2026-12-09', t: '21:00', h: 'Mathcelona', a: 'Alkolik Bilbao', s: null },
-  { n: 3, g: 2, d: '2026-12-10', t: '18:00', h: 'Alkolik Bilbao', a: 'Gökbörü', s: null },
+  { n: 3, g: 1, d: '2026-12-10', t: '18:00', h: 'Hacılar United', a: 'Lojistiko Madrid', s: null },
   { n: 4, g: 3, d: '2026-12-10', t: '19:00', h: 'Ottoman', a: 'Gama Spor', s: null },
-  { n: 5, g: 1, d: '2026-12-10', t: '20:00', h: 'Hacılar United', a: 'Lojistiko Madrid', s: null },
+  { n: 5, g: 2, d: '2026-12-10', t: '20:00', h: 'Alkolik Bilbao', a: 'Gökbörü', s: null },
   { n: 6, g: 2, d: '2026-12-11', t: '21:00', h: 'Haramboll FC', a: 'Mathcelona', s: null },
   { n: 7, g: 3, d: '2026-12-12', t: '18:00', h: 'Gama Spor', a: 'Körfez Spor', s: null },
   { n: 8, g: 1, d: '2026-12-12', t: '19:00', h: 'Turizm 61 FK', a: 'Lojistiko Madrid', s: null },
@@ -55,3 +55,4 @@ export const MATCHES = [
 // Eleme maçları: format açıklanınca buraya ekle. Örnek:
 // { lab: 'Çeyrek final 1', d: '2026-12-20', t: '18:00', h: 'Texas', a: 'Ottoman', s: null, sc: [] },
 export const KO = []
+
