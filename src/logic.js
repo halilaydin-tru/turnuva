@@ -1,4 +1,4 @@
-import { TEAMS, POOL, MATCHES, KO } from './data.js'
+import { KADROLAR, TEAMS, POOL, MATCHES, KO } from './data.js'
 import { LOGOS } from './logos.js'
 
 export const INFO = {}
@@ -63,6 +63,28 @@ export function stats() {
 }
 
 // Bir takımın tüm maçları, istatistikleri ve golcüleri
+// poz yazılmadıysa oyuncular rastgele (takıma göre sabit) dizilir: kaleci, 2 defans, 2 orta saha, 1 forvet; kalanlar yedek
+const DEF_POZ = ['K', 'D', 'D', 'O', 'O', 'F']
+export function lineup(squad) {
+  const rows = { K: [], D: [], O: [], F: [] }, bench = []
+  const manual = squad.some(p => p.poz)
+  if (!manual) {
+    // Mevki verilmediyse rastgele diz; takıma göre sabit kalsın diye isimlerden tohum üret
+    let h = 0; squad.forEach(p => { for (const c of p.ad) h = (h * 31 + c.charCodeAt(0)) >>> 0 })
+    const rnd = () => ((h = (h * 1664525 + 1013904223) >>> 0) / 4294967296)
+    squad = [...squad]
+    for (let i = squad.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [squad[i], squad[j]] = [squad[j], squad[i]] }
+    // Kaptan kaleye ya da yedeğe düşmesin: sahada orta sahaya al
+    const ci = squad.findIndex(p => p.k)
+    if (ci === 0 || ci >= 6) { const t = Math.min(3 + Math.floor(rnd() * 2), squad.length - 1); [squad[ci], squad[t]] = [squad[t], squad[ci]] }
+  }
+  squad.forEach((p, i) => {
+    const z = manual ? p.poz : DEF_POZ[i]
+    if (z && rows[z]) rows[z].push(p); else bench.push(p)
+  })
+  return { rows, bench }
+}
+
 export function teamReport(n) {
   const all = allMatches().filter(m => m.h === n || m.a === n)
   const played = all.filter(m => m.s).sort((x, y) => key(y).localeCompare(key(x)))
@@ -79,5 +101,7 @@ export function teamReport(n) {
   let pos = null
   if (g && TEAMS[g]?.length) { const t = table(g); const i = t.findIndex(r => r.n === n); if (i >= 0) pos = { g, i: i + 1, p: t[i].p } }
   const scorers = Object.entries(goals).map(([p, c]) => ({ p, c })).sort((a, b) => b.c - a.c || a.p.localeCompare(b.p, 'tr'))
-  return { played, upcoming, st, scorers, pos, group: g }
+  const squad = (KADROLAR[n] || []).map(x => typeof x === 'string' ? { ad: x } : x)
+    .map(x => ({ ...x, gol: goals[x.ad] || 0 }))
+  return { played, upcoming, st, scorers, pos, group: g, squad }
 }
