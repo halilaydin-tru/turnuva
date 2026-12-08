@@ -355,28 +355,71 @@ function Knockout() {
 }
 
 /* ---------------- Scorers ---------------- */
+const inits = n => n.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toLocaleUpperCase('tr')
+function Avatar({ p, big }) {
+  return <span className={'av logo' + (big ? ' big' : '')} style={{ '--tc': INFO[p.t]?.c || '#555' }} title={p.t}><Crest name={p.t} /></span>
+}
+const MEDAL = ['', 'gold', 'silver', 'bronze']
 function Scorers() {
-  const l = scorers(), top = l.slice(0, 3), order = [1, 0, 2].filter(i => top[i]), rest = l.slice(3, 12), mx = l[0]?.g || 1
+  const open = useContext(TeamCtx)
+  const l = scorers()
+  // aynı gol sayısı aynı sırayı paylaşır
+  l.forEach((p, i) => (p.rk = i && l[i - 1].g === p.g ? l[i - 1].rk : i + 1))
+  const king = l[0], podium = l.slice(1, 3), rest = l.slice(3)
+  const played = t => teamReport(t).st.o || 1
   return (
     <section id="gol" className="band"><div className="wrap">
-      <Head k="Golcüler" title="Gol krallığı" note="Maç raporlarındaki gollerden sayılır." />
-      {!l.length && <p style={{ color: 'var(--mute)' }}>Henüz gol atılmadı.</p>}
-      <div className="pod">
-        {order.map(i => (
-          <GlassCard key={top[i].n} className={`pc p${i + 1}`} size={300}>
-            {i === 0 && <ShineBorder shineColor={['#e8c27a', '#fff3c4', '#e3261c']} borderWidth={1.5} />}
-            <div className="rk">{i + 1}. sıra</div><div className="g num">{top[i].g}</div><div className="n">{top[i].n}</div><div className="t">{top[i].t}</div>
-          </GlassCard>
-        ))}
-      </div>
-      {!!rest.length && <div className="ls glass">
-        {rest.map((p, i) => (
-          <div className="row" key={p.n + p.t}>
-            <span className="r">{i + 4}</span>
-            <span><b>{p.n}</b><br /><small style={{ color: 'var(--mute)', fontWeight: 600 }}>{p.t}</small></span>
-            <span className="bar"><motion.i initial={{ width: 0 }} animate={{ width: `${p.g / mx * 100}%` }} transition={{ duration: 1, delay: .3 + i * .05, ease }} /></span>
-            <span className="gg num">{p.g}</span>
+      <Head k="Golcüler" title="Gol krallığı" note="Her maçtan sonra güncellenir. Oyuncuya dokununca takımı açılır." />
+      {!l.length && <p className="empty-note glass">Henüz gol atılmadı. İlk golü atan buraya yazılır.</p>}
+
+
+      {king && (
+        <motion.button type="button" className="king" style={{ '--tc': INFO[king.t]?.c || '#555' }} onClick={() => open(king.t)}
+          initial={{ opacity: 0, y: 24, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .7, ease }}>
+          <div className="k-bg" aria-hidden="true"><Crest name={king.t} /></div>
+          <div className="k-rays" aria-hidden="true" />
+          <div className="k-main">
+            <span className="k-tag">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 18h18l-1.5-10-4.5 4-3-7-3 7-4.5-4Z" fill="currentColor" /></svg>
+              Gol kralı
+            </span>
+            <div className="k-who">
+              <Avatar p={king} big />
+              <div>
+                <b className="k-name">{king.n}</b>
+                <span className="k-team">{king.t}</span>
+              </div>
+            </div>
+            <span className="k-avg">Maç başı {(king.g / played(king.t)).toFixed(1).replace('.', ',')} gol</span>
           </div>
+          <div className="k-goals"><b className="num">{king.g}</b><span>gol</span></div>
+          <ShineBorder shineColor={['#e8c27a', '#fff3c4', '#e3261c']} borderWidth={1.5} />
+        </motion.button>
+      )}
+
+      {!!podium.length && <div className="gk-pod">
+        {podium.map((p, i) => (
+          <motion.button type="button" key={p.n + p.t} className={`pm ${MEDAL[p.rk] || ''}`} style={{ '--tc': INFO[p.t]?.c || '#555' }} onClick={() => open(p.t)}
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .15 + i * .08, duration: .6, ease }}>
+            <span className="medal num">{p.rk}</span>
+            <Avatar p={p} />
+            <b className="pm-n">{p.n}</b>
+            <span className="pm-t">{p.t}</span>
+            <span className="pm-g"><b className="num">{p.g}</b> gol</span>
+          </motion.button>
+        ))}
+      </div>}
+
+      {!!rest.length && <div className="gk-list glass">
+        {rest.map((p, i) => (
+          <motion.button type="button" className="gr" key={p.n + p.t} onClick={() => open(p.t)} style={{ '--tc': INFO[p.t]?.c || '#555' }}
+            initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .25 + i * .04, duration: .45, ease }}>
+            <span className="gr-r num">{p.rk}</span>
+            <Avatar p={p} />
+            <span className="gr-n"><b>{p.n}</b><small>{p.t}</small></span>
+            <span className="gr-balls" aria-hidden="true">{Array.from({ length: Math.min(p.g, 5) }, (_, j) => <i key={j}>⚽</i>)}</span>
+            <span className="gr-g num">{p.g}</span>
+          </motion.button>
         ))}
       </div>}
     </div></section>
