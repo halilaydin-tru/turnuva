@@ -1,4 +1,4 @@
-// Son güncelleme: 8 Aralık 2026 · 10 Aralık 18.00/20.00 maçları yer değişti
+// Son güncelleme: 8 Aralık 2026 · 12 takımın kadrosu
 // ================== TURNUVA VERİSİ ==================
 // Skor girmek için ilgili maçın s alanını [ev, deplasman] yap.
 // Golcüler: sc: [["İsim", "Takım"], ...]
@@ -56,3 +56,122 @@ export const MATCHES = [
 // { lab: 'Çeyrek final 1', d: '2026-12-20', t: '18:00', h: 'Texas', a: 'Ottoman', s: null, sc: [] },
 export const KO = []
 
+// Kadrolar: takım adı → oyuncular. no (forma no), k (kaptan) isteğe bağlı.
+// Sahaya ilk 6 oyuncu dizilir: 1. kaleci, 2-3 defans, 4-5 orta saha, 6 forvet. Kalanlar yedek.
+// İstersen poz ile elle ver: 'K' kaleci, 'D' defans, 'O' orta saha, 'F' forvet (poz'u olmayan yedek olur).
+// Örnek: 'Gama Spor': [{ ad: 'Ali Yılmaz', no: 1 }, { ad: 'Veli Kaya', no: 10, k: true }, ...],
+export const KADROLAR = {
+  'AI Madrid': [
+    { ad: 'Berat Yılmaz' },
+    { ad: 'Arda Şen' },
+    { ad: 'Melih Kaymakçı' },
+    { ad: 'Mustafa Akyazıcı' },
+    { ad: 'Metehan Soylu' },
+    { ad: 'Musab Işın' },
+    { ad: 'Kayra Bir' },
+  ],
+  'Haramboll FC': [
+    { ad: 'Mustafa Kaya' },
+    { ad: 'Metehan Bulut' },
+    { ad: 'Şerafettin Muhammet Hacıibrahimoğlu' },
+    { ad: 'Buğra Ebiçoğlu', k: true },
+    { ad: 'Fatih Sultan Yeşilyurt' },
+    { ad: 'Mahmut Mert Balek' },
+    { ad: 'Murathan Mısır' },
+    { ad: 'Keremcan Keskin' },
+  ],
+  'Mathcelona': [
+    { ad: 'Utku Enes Demirer', k: true },
+    { ad: 'Arhan Topaloğlu' },
+    { ad: 'Batuhan Turupcu' },
+    { ad: 'İsmail Adıyaman' },
+    { ad: 'Ahmet Furkan Kasap' },
+    { ad: 'Abdurrahim Akdeniz' },
+    { ad: 'Ahmet Yılmaz Öztürk' },
+  ],
+  'Gökbörü': [
+    { ad: 'Eren Tümkaya', k: true },
+    { ad: 'Ali Ablak' },
+    { ad: 'Sadık Öksüz' },
+    { ad: 'Mehmet Fatih Diken' },
+    { ad: 'Mahmut Rıza Tiryaki' },
+    { ad: 'Efe Yılmaz' },
+    { ad: 'Mert Karaman' },
+    { ad: 'Samed Sevinç' },
+  ],
+  'Turizm 61 FK': [
+    { ad: 'Mehmet Güner', k: true },
+    { ad: 'Halit Karadeniz' },
+    { ad: 'Göktan Akyüz' },
+    { ad: 'Muhammet Enes Uçan' },
+    { ad: 'Baran Kılıf' },
+    { ad: 'Ahmet Eren Alpşanlı' },
+    { ad: 'Okay Samet Güner' },
+  ],
+  'Körfez Spor': [
+    { ad: 'Kaan Karataş', k: true },
+    { ad: 'Tamer Yiğit Seymenoğlu' },
+    { ad: 'Mert Dedeoğlu' },
+    { ad: 'Mustafa Hasanbaşoğlu' },
+    { ad: 'Mahamat Goni' },
+    { ad: 'Yaşar Karcıoğlu' },
+  ],
+  'Gama Spor': [
+    { ad: 'Miraç Köroğlu' },
+    { ad: 'Mustafa Hazar Aydın' },
+    { ad: 'Muhammet Furkan Ak' },
+    { ad: 'Oğuzhan Uslu' },
+    { ad: 'Rüstem Bektaş', k: true },
+    { ad: 'Ayhan Tokat' },
+    { ad: 'Kutluhan Miraç Balkaya' },
+    { ad: 'Serkan Kılınç' },
+    { ad: 'Tunahan Kobal' },
+  ],
+  'Ottoman': [
+    { ad: 'Mehmet Gündoğdu' },
+    { ad: 'Vedat Karakuyu' },
+    { ad: 'Ahmet Sadi Baş' },
+    { ad: 'Emre Uzunhaliloğlu' },
+    { ad: 'Ömer Ocak' },
+    { ad: 'Gökhan Özeker' },
+    { ad: 'Ebubekir Burak', k: true },
+    { ad: 'Emre Gosgoroğlu' },
+    { ad: 'Zekeriya Enbiya Demir' },
+  ],
+  'Texas': [
+    { ad: 'Emir Adem Akın' },
+    { ad: 'Semih Kaan Kutlu' },
+    { ad: 'Raşit Aktaş' },
+    { ad: 'Özgür Türkmen', k: true },
+    { ad: 'Burak Taş' },
+    { ad: 'Efe Uslu' },
+    { ad: 'Ayhan Varol' },
+  ],
+  'Lojistiko Madrid': [
+    { ad: 'Kaan Tekin', k: true },
+    { ad: 'Can Teker' },
+    { ad: 'Berke Küçük' },
+    { ad: 'Deniz Genç' },
+    { ad: 'Volkan Yeşilyurt' },
+    { ad: 'Muhammed Gözel' },
+    { ad: 'Osman Emir Kuş' },
+  ],
+  'Hacılar United': [
+    { ad: 'Muhammet Emir Pinal', k: true },
+    { ad: 'Melih Subaş' },
+    { ad: 'Ahmet Eren Yazıcı' },
+    { ad: 'Kazım Öztürk' },
+    { ad: 'Arda Topal' },
+    { ad: 'Yunus Emre Atmış' },
+    { ad: 'Abdülkadir Ceylan' },
+    { ad: 'Akın Yaşan' },
+    { ad: 'Egemen Aydın' },
+  ],
+  'Alkolik Bilbao': [
+    { ad: 'Ege Değerli', k: true },
+    { ad: 'Ali Kaan Korkmaz' },
+    { ad: 'Akın Alp Kandemir' },
+    { ad: 'Hasan Efe Bostan' },
+    { ad: 'Enes Kurt' },
+  ],
+}
