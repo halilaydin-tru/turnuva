@@ -218,8 +218,8 @@ function GroupTable({ g }) {
         </div>
         <LayoutGroup>
           {rows.map((r, i) => (
-            <motion.div layout key={r.n} role="row" className={`lr${i === 0 && r.o ? ' first' : ''}`} transition={{ type: 'spring', stiffness: 400, damping: 34 }}>
-              <span className="pos">{i + 1}</span>
+            <motion.div layout key={r.n} role="row" className={`lr ${['qf', 'qf', 'po', 'po4'][i] || ''}`} transition={{ type: 'spring', stiffness: 400, damping: 34 }}>
+              <span className="pos" title={['Çeyrek final', 'Çeyrek final', 'Play-off', 'En iyi 4. ise play-off'][i]}>{i + 1}</span>
               <TeamLink name={r.n} className="lname tn"><Crest name={r.n} /><span>{r.n}</span></TeamLink>
               <span className="num">{r.o}</span><span className="num hs">{r.w}</span><span className="num hs">{r.dr}</span><span className="num hs">{r.l}</span>
               <span className="num hs2">{r.f}</span><span className="num hs2">{r.a}</span>
@@ -242,7 +242,12 @@ function Standings() {
         {ALL_TEAMS.map((n, i) => <GlassCard key={n} className="tcard" size={220}><TeamLink name={n} className="tfill"><Crest name={n} /><b>{n}</b><span>{i + 1}. kayıt · Detaylar</span></TeamLink></GlassCard>)}
         {Array.from({ length: Math.max(0, TOTAL_TEAMS - ALL_TEAMS.length) }, (_, i) => <div key={'e' + i} className="tcard empty"><span className="slot">?</span><b>Yer açık</b><span>Takım bekleniyor</span></div>)}
       </div>}
-      {drawDone && <div className="lg"><span><i style={{ background: 'var(--gold)' }} />Grup lideri</span><span>Galibiyet 3, beraberlik 1 puan</span><span>Sıralama: puan, averaj, atılan gol</span></div>}
+      {drawDone && <div className="lg">
+        <span><i className="dot qf" />1. ve 2.: Çeyrek final</span>
+        <span><i className="dot po" />3.: Play-off</span>
+        <span><i className="dot po4" />4.: Gruplar arası en iyi 4. play-off oynar</span>
+        <span>Galibiyet 3, beraberlik 1 puan · Sıralama: puan, averaj, atılan gol</span>
+      </div>}
     </div></section>
   )
 }
