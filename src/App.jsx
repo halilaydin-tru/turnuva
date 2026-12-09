@@ -162,12 +162,14 @@ function useRoute() {
 function Nav({ on }) {
   return (
     <motion.nav className="nav glass" aria-label="Sayfalar" initial={{ y: -40, opacity: 0, x: '-50%' }} animate={{ y: 0, opacity: 1, x: '-50%' }} transition={{ duration: .8, ease }}>
-      <a className={`brand${on === 'home' ? ' on-brand' : ''}`} href="#" onClick={e => { e.preventDefault(); history.pushState(null, '', window.location.pathname + window.location.search); window.dispatchEvent(new HashChangeEvent('hashchange')) }} aria-current={on === 'home' ? 'page' : undefined}>BA Cup</a>
-      {LINKS.map(([id, l]) => (
-        <a key={id} href={`#${id}`} className={on === id ? 'on' : ''} aria-current={on === id ? 'page' : undefined}>
-          {on === id && <motion.span layoutId="navpill" className="pill" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}{l}
-        </a>
-      ))}
+      <div className="nav-in">
+        <a className={`brand${on === 'home' ? ' on-brand' : ''}`} href="#" onClick={e => { e.preventDefault(); history.pushState(null, '', window.location.pathname + window.location.search); window.dispatchEvent(new HashChangeEvent('hashchange')) }} aria-current={on === 'home' ? 'page' : undefined}>BA Cup</a>
+        {LINKS.map(([id, l]) => (
+          <a key={id} href={`#${id}`} className={on === id ? 'on' : ''} aria-current={on === id ? 'page' : undefined}>
+            {on === id && <motion.span layoutId="navpill" className="pill" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}{l}
+          </a>
+        ))}
+      </div>
     </motion.nav>
   )
 }
