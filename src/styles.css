@@ -403,3 +403,6 @@ html{overflow-x:clip}
 .gk-strip,.king,.gk-pod,.gk-list{max-width:980px}
 .av.logo{background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
 .av.logo svg{width:100%;height:100%;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+/* kaydırma çubuğunu gizle (kaydırma çalışmaya devam eder) */
+html,body,.sheet{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.sheet::-webkit-scrollbar{display:none;width:0;height:0}
