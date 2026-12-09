@@ -1,4 +1,4 @@
-// Son güncelleme: 8 Aralık 2026 · 1. maç sonucu: Körfez Spor 5-13 AI Madrid
+// Son güncelleme: 9 Aralık 2026 · 2. maç: Mathcelona 10-10 Alkolik Bilbao
 // ================== TURNUVA VERİSİ ==================
 // Skor girmek için ilgili maçın s alanını [ev, deplasman] yap.
 // Golcüler: sc: [["İsim", "Takım"], ...]
@@ -34,7 +34,8 @@ export const TEAMS = {
 export const MATCHES = [
   { n: 1, g: 3, d: '2026-12-08', t: '21:00', h: 'Körfez Spor', a: 'AI Madrid', s: [5, 13],
     sc: [['Mert Dedeoğlu', 'Körfez Spor'], ['Mahamat Goni', 'Körfez Spor'], ['Mahamat Goni', 'Körfez Spor'], ['Mahamat Goni', 'Körfez Spor'], ['Mahamat Goni', 'Körfez Spor'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Melih Kaymakçı', 'AI Madrid'], ['Melih Kaymakçı', 'AI Madrid'], ['Melih Kaymakçı', 'AI Madrid'], ['Melih Kaymakçı', 'AI Madrid'], ['Arda Şen', 'AI Madrid'], ['Mustafa Akyazıcı', 'AI Madrid']] },
-  { n: 2, g: 2, d: '2026-12-09', t: '21:00', h: 'Mathcelona', a: 'Alkolik Bilbao', s: null },
+  { n: 2, g: 2, d: '2026-12-09', t: '21:00', h: 'Mathcelona', a: 'Alkolik Bilbao', s: [10, 10],
+    sc: [['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['İsmail Adıyaman', 'Mathcelona'], ['İsmail Adıyaman', 'Mathcelona'], ['Batuhan Turupçu', 'Mathcelona'], ['Batuhan Turupçu', 'Mathcelona'], ['Batuhan Turupçu', 'Mathcelona'], ['Arhan Topaloğlu', 'Mathcelona'], ['Ege Değerli', 'Alkolik Bilbao'], ['Ege Değerli', 'Alkolik Bilbao'], ['Ege Değerli', 'Alkolik Bilbao'], ['Ege Değerli', 'Alkolik Bilbao'], ['Hasan Efe Bostan', 'Alkolik Bilbao'], ['Hasan Efe Bostan', 'Alkolik Bilbao'], ['Hasan Efe Bostan', 'Alkolik Bilbao'], ['Hasan Efe Bostan', 'Alkolik Bilbao'], ['Hasan Efe Bostan', 'Alkolik Bilbao'], ['Hasan Efe Bostan', 'Alkolik Bilbao']] },
   { n: 3, g: 1, d: '2026-12-10', t: '18:00', h: 'Hacılar United', a: 'Lojistiko Madrid', s: null },
   { n: 4, g: 3, d: '2026-12-10', t: '19:00', h: 'Ottoman', a: 'Gama Spor', s: null },
   { n: 5, g: 2, d: '2026-12-10', t: '20:00', h: 'Alkolik Bilbao', a: 'Gökbörü', s: null },
@@ -84,7 +85,7 @@ export const KADROLAR = {
   'Mathcelona': [
     { ad: 'Utku Enes Demirer', k: true },
     { ad: 'Arhan Topaloğlu' },
-    { ad: 'Batuhan Turupcu' },
+    { ad: 'Batuhan Turupçu' },
     { ad: 'İsmail Adıyaman' },
     { ad: 'Ahmet Furkan Kasap' },
     { ad: 'Abdurrahim Akdeniz' },
