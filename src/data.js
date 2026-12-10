@@ -174,6 +174,7 @@ export const KADROLAR = {
   ],
   'Alkolik Bilbao': [
     { ad: 'Ege Değerli', k: true },
+    { ad: 'Ahmet Emir Küçükmustafa' },
     { ad: 'Ali Kaan Korkmaz' },
     { ad: 'Akın Alp Kandemir' },
     { ad: 'Hasan Efe Bostan' },
