@@ -1,6 +1,7 @@
 // ================== TURNUVA VERİSİ ==================
 // Skor girmek için ilgili maçın s alanını [ev, deplasman] yap.
 // Golcüler: sc: [["İsim", "Takım"], ...]
+// Kendi kalesine gol: ["İsim (k.k.)", "golü kazanan takım", "kk"] (gol krallığına sayılmaz)
 // Tarihi belli olmayan maçlarda d ve t null kalır; saha bulununca doldur.
 
 export const VENUE = 'Üst saha'
@@ -41,7 +42,8 @@ export const MATCHES = [
     sc: [['Ebubekir Burak', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Emre Uzunhaliloğlu', 'Ottoman'], ['Miraç Köroğlu', 'Gama Spor'], ['Miraç Köroğlu', 'Gama Spor'], ['Miraç Köroğlu', 'Gama Spor'], ['Mustafa Hazar Aydın', 'Gama Spor']] },
   { n: 5, g: 1, d: '2026-12-10', t: '20:00', h: 'Hacılar United', a: 'Lojistiko Madrid', s: [7, 10],
     sc: [['Muhammet Emir Pinal', 'Hacılar United'], ['Muhammet Emir Pinal', 'Hacılar United'], ['Ahmet Eren Yazıcı', 'Hacılar United'], ['Ahmet Eren Yazıcı', 'Hacılar United'], ['Ahmet Eren Yazıcı', 'Hacılar United'], ['Ahmet Eren Yazıcı', 'Hacılar United'], ['Taha Çakır', 'Hacılar United'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Volkan Yeşilyurt', 'Lojistiko Madrid'], ['Volkan Yeşilyurt', 'Lojistiko Madrid']] },
-  { n: 6, g: 2, d: '2026-12-11', t: '21:00', h: 'Haramboll FC', a: 'Mathcelona', s: null },
+  { n: 6, g: 2, d: '2026-12-11', t: '21:00', h: 'Haramboll FC', a: 'Mathcelona', s: [5, 11],
+    sc: [['Metehan Bulut', 'Haramboll FC'], ['Metehan Bulut', 'Haramboll FC'], ['Şerafettin Muhammet Hacıibrahimoğlu', 'Haramboll FC'], ['Mahmut Mert Balek', 'Haramboll FC'], ['Mustafa Kaya', 'Haramboll FC'], ['İsmail Adıyaman', 'Mathcelona'], ['İsmail Adıyaman', 'Mathcelona'], ['İsmail Adıyaman', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Ahmet Furkan Kasap', 'Mathcelona'], ['Ahmet Furkan Kasap', 'Mathcelona'], ['Batuhan Turupçu', 'Mathcelona'], ['Batuhan Turupçu', 'Mathcelona'], ['Mahmut Mert Balek (k.k.)', 'Mathcelona', 'kk']] },
   { n: 7, g: 3, d: '2026-12-12', t: '18:00', h: 'Gama Spor', a: 'Körfez Spor', s: null },
   { n: 8, g: 1, d: '2026-12-12', t: '19:00', h: 'Turizm 61 FK', a: 'Lojistiko Madrid', s: null },
   { n: 9, g: 1, d: '2026-12-12', t: '20:00', h: 'Hacılar United', a: 'Texas', s: null },
