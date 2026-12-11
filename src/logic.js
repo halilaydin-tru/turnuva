@@ -41,7 +41,7 @@ const allMatches = () => [...MATCHES.map(m => ({ ...m, lab: matchLabel(m) })), .
 
 export function scorers() {
   const c = {}
-  MATCHES.concat(KO).forEach(m => (m.sc || []).forEach(([n, t]) => { const k = n + '|' + t; c[k] = (c[k] || 0) + 1 }))
+  MATCHES.concat(KO).forEach(m => (m.sc || []).filter(x => x[2] !== 'kk').forEach(([n, t]) => { const k = n + '|' + t; c[k] = (c[k] || 0) + 1 }))
   return Object.entries(c).map(([k, g]) => { const [n, t] = k.split('|'); return { n, t, g } })
     .sort((x, y) => y.g - x.g || x.n.localeCompare(y.n, 'tr'))
 }
@@ -95,7 +95,7 @@ export function teamReport(n) {
     const home = m.h === n, us = home ? m.s[0] : m.s[1], them = home ? m.s[1] : m.s[0]
     st.o++; st.f += us; st.a += them
     if (us > them) st.w++; else if (us < them) st.l++; else st.d++
-    ;(m.sc || []).filter(x => x[1] === n).forEach(([p]) => (goals[p] = (goals[p] || 0) + 1))
+    ;(m.sc || []).filter(x => x[1] === n && x[2] !== 'kk').forEach(([p]) => (goals[p] = (goals[p] || 0) + 1))
   })
   const g = INFO[n]?.g
   let pos = null
