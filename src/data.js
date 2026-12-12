@@ -46,7 +46,8 @@ export const MATCHES = [
     sc: [['Metehan Bulut', 'Haramboll FC'], ['Metehan Bulut', 'Haramboll FC'], ['Şerafettin Muhammet Hacıibrahimoğlu', 'Haramboll FC'], ['Mahmut Mert Balek', 'Haramboll FC'], ['Mustafa Kaya', 'Haramboll FC'], ['İsmail Adıyaman', 'Mathcelona'], ['İsmail Adıyaman', 'Mathcelona'], ['İsmail Adıyaman', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Ahmet Furkan Kasap', 'Mathcelona'], ['Ahmet Furkan Kasap', 'Mathcelona'], ['Batuhan Turupçu', 'Mathcelona'], ['Batuhan Turupçu', 'Mathcelona'], ['Mahmut Mert Balek (k.k.)', 'Mathcelona', 'kk']] },
   { n: 7, g: 3, d: '2026-12-12', t: '18:00', h: 'Gama Spor', a: 'Körfez Spor', s: [14, 3],
     sc: [['Muhammet Furkan Ak', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Mustafa Hazar Aydın', 'Gama Spor'], ['Mustafa Hazar Aydın', 'Gama Spor'], ['Mustafa Hazar Aydın', 'Gama Spor'], ['Kutluhan Miraç Balkaya', 'Gama Spor'], ['Kutluhan Miraç Balkaya', 'Gama Spor'], ['Rüstem Bektaş', 'Gama Spor'], ['Tolgahan Keskin', 'Körfez Spor'], ['Tolgahan Keskin', 'Körfez Spor'], ['Kaan Karataş', 'Körfez Spor']] },
-  { n: 8, g: 1, d: '2026-12-12', t: '19:00', h: 'Turizm 61 FK', a: 'Lojistiko Madrid', s: null },
+  { n: 8, g: 1, d: '2026-12-12', t: '19:00', h: 'Turizm 61 FK', a: 'Lojistiko Madrid', s: [7, 6],
+    sc: [['İsmail Hayal', 'Turizm 61 FK'], ['İsmail Hayal', 'Turizm 61 FK'], ['Muhammet Enes Uçan', 'Turizm 61 FK'], ['Muhammet Enes Uçan', 'Turizm 61 FK'], ['Göktan Akyüz', 'Turizm 61 FK'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Can Teker', 'Lojistiko Madrid'], ['Can Teker (k.k.)', 'Turizm 61 FK', 'kk'], ['Berke Küçük (k.k.)', 'Turizm 61 FK', 'kk']] },
   { n: 9, g: 1, d: '2026-12-12', t: '20:00', h: 'Hacılar United', a: 'Texas', s: null },
   { n: 10, g: 3, d: '2026-12-13', t: '19:00', h: 'AI Madrid', a: 'Ottoman', s: null },
   { n: 11, g: 2, d: '2026-12-13', t: '20:00', h: 'Gökbörü', a: 'Haramboll FC', s: null },
@@ -114,6 +115,7 @@ export const KADROLAR = {
     { ad: 'Baran Kılıf' },
     { ad: 'Ahmet Eren Alpşanlı' },
     { ad: 'Okay Samet Güner' },
+    { ad: 'İsmail Hayal' },
   ],
   'Körfez Spor': [
     { ad: 'Kaan Karataş', k: true },
