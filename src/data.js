@@ -48,7 +48,8 @@ export const MATCHES = [
     sc: [['Muhammet Furkan Ak', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Mustafa Hazar Aydın', 'Gama Spor'], ['Mustafa Hazar Aydın', 'Gama Spor'], ['Mustafa Hazar Aydın', 'Gama Spor'], ['Kutluhan Miraç Balkaya', 'Gama Spor'], ['Kutluhan Miraç Balkaya', 'Gama Spor'], ['Rüstem Bektaş', 'Gama Spor'], ['Tolgahan Keskin', 'Körfez Spor'], ['Tolgahan Keskin', 'Körfez Spor'], ['Kaan Karataş', 'Körfez Spor']] },
   { n: 8, g: 1, d: '2026-12-12', t: '19:00', h: 'Turizm 61 FK', a: 'Lojistiko Madrid', s: [7, 6],
     sc: [['İsmail Hayal', 'Turizm 61 FK'], ['İsmail Hayal', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Göktan Akyüz', 'Turizm 61 FK'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Can Teker', 'Lojistiko Madrid'], ['Can Teker (k.k.)', 'Turizm 61 FK', 'kk'], ['Berke Küçük (k.k.)', 'Turizm 61 FK', 'kk']] },
-  { n: 9, g: 1, d: '2026-12-12', t: '20:00', h: 'Hacılar United', a: 'Texas', s: null },
+  { n: 9, g: 1, d: '2026-12-12', t: '20:00', h: 'Hacılar United', a: 'Texas', s: [2, 14],
+    sc: [['Muhammed İbiş', 'Hacılar United'], ['Ahmet Eren Yazıcı', 'Hacılar United'], ['Özgür Türkmen', 'Texas'], ['Özgür Türkmen', 'Texas'], ['Özgür Türkmen', 'Texas'], ['Özgür Türkmen', 'Texas'], ['Özgür Türkmen', 'Texas'], ['Özgür Türkmen', 'Texas'], ['Özgür Türkmen', 'Texas'], ['Emir Adem Akın', 'Texas'], ['Emir Adem Akın', 'Texas'], ['Emir Adem Akın', 'Texas'], ['Emir Adem Akın', 'Texas'], ['Ozan Uçar', 'Texas'], ['Gökdeniz Çubukçu', 'Texas'], ['Gökdeniz Çubukçu', 'Texas']] },
   { n: 10, g: 3, d: '2026-12-13', t: '19:00', h: 'AI Madrid', a: 'Ottoman', s: null },
   { n: 11, g: 2, d: '2026-12-13', t: '20:00', h: 'Gökbörü', a: 'Haramboll FC', s: null },
   { n: 12, g: 1, d: '2026-12-14', t: '21:00', h: 'Turizm 61 FK', a: 'Texas', s: null },
@@ -157,6 +158,8 @@ export const KADROLAR = {
     { ad: 'Burak Taş' },
     { ad: 'Efe Uslu' },
     { ad: 'Ayhan Varol' },
+    { ad: 'Ozan Uçar' },
+    { ad: 'Gökdeniz Çubukçu' },
   ],
   'Lojistiko Madrid': [
     { ad: 'Kaan Tekin', k: true },
@@ -178,6 +181,7 @@ export const KADROLAR = {
     { ad: 'Akın Yaşan' },
     { ad: 'Egemen Aydın' },
     { ad: 'Taha Çakır' },
+    { ad: 'Muhammed İbiş' },
   ],
   'Alkolik Bilbao': [
     { ad: 'Ege Değerli', k: true },
