@@ -57,7 +57,8 @@ export const MATCHES = [
   { n: 12, g: 1, d: '2026-12-14', t: '21:00', h: 'Turizm 61 FK', a: 'Texas', s: [5, 7],
     sc: [['Enes Birinci', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Özgür Türkmen', 'Texas'], ['Özgür Türkmen', 'Texas'], ['Özgür Türkmen', 'Texas'], ['Emir Adem Akın', 'Texas'], ['Emir Adem Akın', 'Texas'], ['Emir Adem Akın', 'Texas'], ['Turizm 61 FK kalecisi (k.k.)', 'Texas', 'kk']] },
   { n: 13, g: 3, d: '2026-12-15', t: '18:00', h: 'Körfez Spor', a: 'Ottoman', s: [0, 3], sc: [] }, // Körfez maça çıkmadı, hükmen 0-3
-  { n: 14, g: 2, d: '2026-12-15', t: '19:00', h: 'Gökbörü', a: 'Mathcelona', s: null },
+  { n: 14, g: 2, d: '2026-12-15', t: '19:00', h: 'Gökbörü', a: 'Mathcelona', s: [8, 10],
+    sc: [['Mert Karaman', 'Gökbörü'], ['Mert Karaman', 'Gökbörü'], ['Mert Karaman', 'Gökbörü'], ['Mert Karaman', 'Gökbörü'], ['Efe Yılmaz', 'Gökbörü'], ['Efe Yılmaz', 'Gökbörü'], ['Eren Tümkaya', 'Gökbörü'], ['Eren Tümkaya', 'Gökbörü'], ['İsmail Adıyaman', 'Mathcelona'], ['İsmail Adıyaman', 'Mathcelona'], ['Ahmet Furkan Kasap', 'Mathcelona'], ['Ahmet Furkan Kasap', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Batuhan Turupçu', 'Mathcelona'], ['Efe Yılmaz (k.k.)', 'Mathcelona', 'kk']] },
   { n: 15, g: 2, d: '2026-12-15', t: '20:00', h: 'Alkolik Bilbao', a: 'Haramboll FC', s: null },
   { n: 16, g: 3, d: '2026-12-16', t: '18:00', h: 'AI Madrid', a: 'Gama Spor', s: null },
   { n: 17, g: 1, d: '2026-12-16', t: '19:00', h: 'Turizm 61 FK', a: 'Hacılar United', s: null },
