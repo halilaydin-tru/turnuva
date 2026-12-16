@@ -65,12 +65,17 @@ export const MATCHES = [
     sc: [['Melih Kaymakçı', 'AI Madrid'], ['Berat Yılmaz', 'AI Madrid'], ['Arda Şen', 'AI Madrid'], ['Arda Şen', 'AI Madrid'], ['Arda Şen', 'AI Madrid'], ['Metehan Soylu', 'AI Madrid'], ['Miraç Köroğlu', 'Gama Spor'], ['Miraç Köroğlu', 'Gama Spor'], ['Miraç Köroğlu', 'Gama Spor'], ['Miraç Köroğlu', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Tunahan Kobal', 'Gama Spor'], ['Kutluhan Miraç Balkaya', 'Gama Spor']] },
   { n: 17, g: 1, d: '2026-12-16', t: '19:00', h: 'Turizm 61 FK', a: 'Hacılar United', s: [17, 2],
     sc: [['Okay Samet Güner', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Muhammet Emir Pinal', 'Hacılar United'], ['Muhammet Emir Pinal', 'Hacılar United']] },
-  { n: 18, g: 1, d: '2026-12-16', t: '20:00', h: 'Lojistiko Madrid', a: 'Texas', s: null },
+  { n: 18, g: 1, d: '2026-12-16', t: '20:00', h: 'Lojistiko Madrid', a: 'Texas', s: [9, 7],
+    sc: [['Osman Emir Kuş', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Volkan Yeşilyurt', 'Lojistiko Madrid'], ['Volkan Yeşilyurt', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Gökdeniz Çubukçu', 'Texas'], ['Gökdeniz Çubukçu', 'Texas'], ['Özgür Türkmen', 'Texas'], ['Özgür Türkmen', 'Texas'], ['Ozan Uçar', 'Texas'], ['Ozan Uçar', 'Texas'], ['Ozan Uçar', 'Texas']] },
 ]
 
 // Eleme maçları: format açıklanınca buraya ekle. Örnek:
 // { lab: 'Çeyrek final 1', d: '2026-12-20', t: '18:00', h: 'Texas', a: 'Ottoman', s: null, sc: [] },
-export const KO = []
+export const KO = [
+  // Play-off: en iyi 3. (Lojistiko) – en iyi 4. (Gökbörü), diğer iki 3. birbiriyle
+  { lab: 'Play-off 1', d: null, t: null, h: 'Lojistiko Madrid', a: 'Gökbörü', s: null, sc: [] },
+  { lab: 'Play-off 2', d: null, t: null, h: 'Ottoman', a: 'Haramboll FC', s: null, sc: [] },
+]
 
 // Kadrolar: takım adı → oyuncular. no (forma no), k (kaptan) isteğe bağlı.
 // Sahaya ilk 6 oyuncu dizilir: 1. kaleci, 2-3 defans, 4-5 orta saha, 6 forvet. Kalanlar yedek.
