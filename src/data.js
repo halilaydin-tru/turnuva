@@ -73,8 +73,8 @@ export const MATCHES = [
 // { lab: 'Çeyrek final 1', d: '2026-12-20', t: '18:00', h: 'Texas', a: 'Ottoman', s: null, sc: [] },
 export const KO = [
   // Play-off: en iyi 3. (Lojistiko) – en iyi 4. (Gökbörü), diğer iki 3. birbiriyle
-  { lab: 'Play-off 1', d: null, t: null, h: 'Lojistiko Madrid', a: 'Gökbörü', s: null, sc: [] },
-  { lab: 'Play-off 2', d: null, t: null, h: 'Ottoman', a: 'Haramboll FC', s: null, sc: [] },
+  { lab: 'Play-off 1', d: '2026-12-20', t: '19:00', h: 'Lojistiko Madrid', a: 'Gökbörü', s: null, sc: [] },
+  { lab: 'Play-off 2', d: '2026-12-20', t: '20:00', h: 'Ottoman', a: 'Haramboll FC', s: null, sc: [] },
 ]
 
 // Kadrolar: takım adı → oyuncular. no (forma no), k (kaptan) isteğe bağlı.
