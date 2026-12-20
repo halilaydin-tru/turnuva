@@ -73,8 +73,10 @@ export const MATCHES = [
 // { lab: 'Çeyrek final 1', d: '2026-12-20', t: '18:00', h: 'Texas', a: 'Ottoman', s: null, sc: [] },
 export const KO = [
   // Play-off: en iyi 3. (Lojistiko) – en iyi 4. (Gökbörü), diğer iki 3. birbiriyle
-  { lab: 'Play-off 1', d: '2026-12-20', t: '19:00', h: 'Lojistiko Madrid', a: 'Gökbörü', s: null, sc: [] },
-  { lab: 'Play-off 2', d: '2026-12-20', t: '20:00', h: 'Ottoman', a: 'Haramboll FC', s: null, sc: [] },
+  { lab: 'Play-off 1', d: '2026-12-20', t: null, h: 'Lojistiko Madrid', a: 'Gökbörü', s: [10, 6],
+    sc: [['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Volkan Yeşilyurt', 'Lojistiko Madrid'], ['Volkan Yeşilyurt', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Osman Emir Kuş', 'Lojistiko Madrid'], ['Mert Karaman', 'Gökbörü'], ['Mert Karaman', 'Gökbörü'], ['Eren Tümkaya', 'Gökbörü'], ['Eren Tümkaya', 'Gökbörü'], ['Sadık Öksüz', 'Gökbörü'], ['Berke Küçük (k.k.)', 'Gökbörü', 'kk']] },
+  { lab: 'Play-off 2', d: '2026-12-20', t: null, h: 'Ottoman', a: 'Haramboll FC', s: [13, 4],
+    sc: [['Ömer Ocak', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Zekeriya Enbiya Demir', 'Ottoman'], ['Ebubekir Burak', 'Ottoman'], ['Ebubekir Burak', 'Ottoman'], ['Ebubekir Burak', 'Ottoman'], ['Ebubekir Burak', 'Ottoman'], ['Ebubekir Burak', 'Ottoman'], ['Mustafa Kaya', 'Haramboll FC'], ['Mustafa Kaya', 'Haramboll FC'], ['Mustafa Kaya', 'Haramboll FC'], ['Buğra Ebiçoğlu', 'Haramboll FC']] },
 ]
 
 // Kadrolar: takım adı → oyuncular. no (forma no), k (kaptan) isteğe bağlı.
