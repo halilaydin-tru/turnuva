@@ -116,7 +116,7 @@ button{font:inherit;cursor:pointer;border:0}
     <section class="board">
       <h2>Eşleşmeler <span id="count"></span></h2>
       <div id="qfs" style="display:grid;gap:12px"></div>
-      <p class="rules">Seri başları 1. torbadan, rakipleri 2. torbadan çekilir. Aynı gruptan çıkan takımlar eşleşemez; o anki seri başıyla eşleşemeyecek takımlar çarkta soluk görünür ve seçilmez.</p>
+      <p class="rules">Seri başları 1. torbadan, rakipleri 2. torbadan çekilir. Aynı gruptan çıkan takımlar eşleşemez; o anki seri başıyla eşleşemeyecek takımlar çarkta kırmızı çizgili ve “EŞLEŞEMEZ” etiketiyle görünür, seçilmez.</p>
     </section>
   </div>
 </div>
@@ -187,6 +187,11 @@ function shade(hex, f) {
   return `rgb(${m(r)},${m(g)},${m(b)})`;
 }
 
+function mix(a, b, f) {
+  const p = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255] };
+  const x = p(a), y = p(b);
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * f).toString(16).padStart(2, '0')).join('');
+}
 function draw() {
   ctx.clearRect(0, 0, S, S);
   const items = wheelItems(), k = items.length;
@@ -201,25 +206,46 @@ function draw() {
   items.forEach(({ n, ok }, i) => {
     const t = team(n), s0 = -Math.PI / 2 - a / 2 + i * a;
     ctx.save();
-    if (!ok) ctx.globalAlpha = .28;
     const g = ctx.createRadialGradient(0, 0, R * .15, 0, 0, R);
-    const base = ok ? t.c : '#3a3a40';
-    g.addColorStop(0, shade(base, -.55)); g.addColorStop(.7, base); g.addColorStop(1, shade(base, .18));
+    const base = ok ? t.c : mix(t.c, '#8a8794', .7);
+    g.addColorStop(0, shade(base, -.45)); g.addColorStop(.7, base); g.addColorStop(1, shade(base, .2));
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R - 2, s0, s0 + a); ctx.closePath();
     ctx.fillStyle = g; ctx.fill();
+    if (!ok) {
+      // eşleşemez: kırmızı çapraz çizgiler
+      ctx.save(); ctx.clip();
+      ctx.strokeStyle = 'rgba(227,38,28,.55)'; ctx.lineWidth = 10;
+      for (let d = -R * 2; d < R * 2; d += 34) { ctx.beginPath(); ctx.moveTo(d, -R); ctx.lineTo(d + R * 2, R); ctx.stroke() }
+      ctx.restore();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R - 2, s0, s0 + a); ctx.closePath();
+    }
     ctx.strokeStyle = 'rgba(255,240,200,.55)'; ctx.lineWidth = 4; ctx.stroke();
     ctx.rotate(s0 + a / 2 + Math.PI / 2);
     const im = imgs[n], ls = Math.min(R * .27, R * a * .5);
     if (im && im.complete && im.naturalWidth) {
+      ctx.save();
+      if (!ok) { ctx.globalAlpha = .55; ctx.filter = 'grayscale(1)' }
       ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 18;
-      ctx.drawImage(im, -ls / 2, -R * .93, ls, ls * 1.1); ctx.shadowBlur = 0;
+      ctx.drawImage(im, -ls / 2, -R * .93, ls, ls * 1.1);
+      ctx.restore();
     }
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const inner = R * .25, outer = R * .93 - ls * 1.1 - R * .03, maxW = outer - inner;
     let fs = 40; ctx.font = `800 ${fs}px Manrope, system-ui, sans-serif`;
     while (ctx.measureText(n).width > maxW && fs > 18) { fs--; ctx.font = `800 ${fs}px Manrope, system-ui, sans-serif` }
-    ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = 8;
-    ctx.translate(0, -(inner + outer) / 2); ctx.rotate(Math.PI / 2); ctx.fillText(n, 0, 0);
+    ctx.translate(0, -(inner + outer) / 2); ctx.rotate(Math.PI / 2);
+    ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 8;
+    if (ok) { ctx.fillStyle = '#fff'; ctx.fillText(n, 0, 0) }
+    else {
+      const w = ctx.measureText(n).width;
+      ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillText(n, 0, -fs * .35);
+      ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillRect(-w / 2, -fs * .35 - 2, w, 4);
+      // etiket
+      ctx.font = '900 22px Manrope, system-ui, sans-serif';
+      const tw = ctx.measureText('EŞLEŞEMEZ').width + 24, ty = fs * .55;
+      ctx.fillStyle = '#e3261c'; ctx.beginPath(); ctx.roundRect(-tw / 2, ty - 15, tw, 30, 15); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText('EŞLEŞEMEZ', 0, ty + 1);
+    }
     ctx.restore();
   });
   ctx.restore(); pins();
