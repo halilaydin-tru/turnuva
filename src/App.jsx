@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useRef, useState 
 import { motion, AnimatePresence, LayoutGroup, useReducedMotion } from 'framer-motion'
 import { TEAMS, MATCHES, VENUE, TOTAL_TEAMS } from './data.js'
 import { BorderBeam, NumberTicker, Marquee, ShineBorder, ScrollProgress, GlassCard } from './magic.jsx'
-import { lineup, INFO, ALL_TEAMS, drawDone, teamReport, table, knockout, winner, gl, matchLabel, scorers, boardMatch, stats, longDate, shortDate, key, toDate } from './logic.js'
+import { lineup, INFO, ALL_TEAMS, drawDone, teamReport, table, knockout, winner, loser, gl, matchLabel, scorers, boardMatch, stats, longDate, shortDate, key, toDate } from './logic.js'
 
 const FC = { G: '#22a565', B: '#6d6a63', M: '#e3261c' }
 const FN = { G: 'Galibiyet', B: 'Beraberlik', M: 'Mağlubiyet' }
@@ -92,8 +92,42 @@ function Countdown({ at }) {
   )
 }
 
+function StageCard() {
+  const ko = knockout(), st = stats()
+  const stage = ko.find(k => k.r !== '3' && !k.s)?.stage
+  const list = ko.filter(k => k.stage === stage)
+  return (
+    <div className="wait nx">
+      <span className="tag">Sıradaki aşama</span>
+      <h3>{stage}</h3>
+      <div className="nx-list">
+        {list.map(k => (
+          <div className="nx-m" key={k.lab}>
+            <TeamLink name={k.h} className="nx-t">{k.h ? <Crest name={k.h} /> : <span className="slot">?</span>}<span>{k.h || k.lh}</span></TeamLink>
+            <em>vs</em>
+            <TeamLink name={k.a} className="nx-t r">{k.a ? <Crest name={k.a} /> : <span className="slot">?</span>}<span>{k.a || k.la}</span></TeamLink>
+          </div>
+        ))}
+      </div>
+      <p className="bf">{list.some(k => !k.h) && stage === 'Çeyrek final' ? 'Eşleşmeler kurayla belirlenecek · ' : ''}{st.left} takım kupa için yarışıyor · Tarihler yakında</p>
+      {list.some(k => !k.h) && stage === 'Çeyrek final' && <a className="nx-btn" href="kura.html">Kura çarkını aç</a>}
+    </div>
+  )
+}
+
 function Board() {
-  const { m, isNext } = boardMatch()
+  const { m: bm, isNext } = boardMatch()
+  const pendingKO = knockout().some(k => k.r !== '3' && !k.s)
+  const m = isNext || !pendingKO ? bm : null
+  if (!m && pendingKO && drawDone) return (
+    <motion.div className="stage" initial={{ opacity: 0, y: 30, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, delay: .25, ease }}>
+      <GlassCard className="board" tilt={6} size={420}>
+        <StageCard />
+        <BorderBeam size={140} duration={8} colorFrom="#e8c27a" colorTo="#ff5246" borderWidth={1.5} />
+        <BorderBeam size={140} duration={8} delay={4} colorFrom="#ffffff" colorTo="#e3261c" borderWidth={1.5} />
+      </GlassCard>
+    </motion.div>
+  )
   return (
     <motion.div className="stage" initial={{ opacity: 0, y: 30, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, delay: .25, ease }}>
 
@@ -117,12 +151,12 @@ function Board() {
 
 function Hero() {
   const st = stats(), avg = st.played ? st.goals / st.played : 0
-  const facts = !MATCHES.length ? [[<><NumberTicker value={st.teams} />/{TOTAL_TEAMS}</>, 'takım kayıtlı'], [<NumberTicker value={Math.max(0, TOTAL_TEAMS - st.teams)} />, 'kontenjan kaldı'], [<NumberTicker value={2} />, 'grup'], [<NumberTicker value={6} />, 'kişilik takımlar']] : [[<NumberTicker value={st.teams} />, 'takım'], [<><NumberTicker value={st.played} />/{st.total}</>, 'maç oynandı'], [<NumberTicker value={st.goals} />, 'gol'], [<NumberTicker value={avg} decimals={1} />, 'maç başı gol']]
+  const facts = !MATCHES.length ? [[<><NumberTicker value={st.teams} />/{TOTAL_TEAMS}</>, 'takım kayıtlı'], [<NumberTicker value={Math.max(0, TOTAL_TEAMS - st.teams)} />, 'kontenjan kaldı'], [<NumberTicker value={2} />, 'grup'], [<NumberTicker value={6} />, 'kişilik takımlar']] : [[<NumberTicker value={st.left} />, 'takım kaldı'], [<NumberTicker value={st.played} />, 'maç oynandı'], [<NumberTicker value={st.goals} />, 'gol'], [<NumberTicker value={avg} decimals={1} />, 'maç başı gol']]
   return (
     <header className="hero band" id="top">
       <div className="wrap">
         <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: .1 } } }}>
-          <motion.span className="chip glass" variants={up}><i /> 2026 · Bağımsız öğrenci turnuvası</motion.span>
+          <motion.span className="chip glass" variants={up}><i /> 2026 · {MATCHES.length && MATCHES.every(m => m.s) ? st.stage : 'Bağımsız öğrenci turnuvası'}</motion.span>
           <h1>
             <motion.span className="metal" variants={up}>Bölümler Arası</motion.span>
             <motion.span className="shiny" variants={up}>Futbol</motion.span>
@@ -306,18 +340,24 @@ function Fixtures() {
 }
 
 /* ---------------- Knockout ---------------- */
-function Tie({ k, title, fin }) {
+function Tie({ k, fin, compact }) {
+  const w = winner(k)
+  const pen = k.s && k.p ? ` · pen. ${k.p[0]}-${k.p[1]}` : ''
   return (
-    <GlassCard className={`tie${fin ? ' fin' : ''}`} size={300}>
-      <div className="h"><b>{title}</b><span>{shortDate(k.d)}{k.t ? ` · ${k.t}` : ''}</span></div>
+    <GlassCard className={`tie${fin ? ' fin' : ''}${compact ? ' cmp' : ''}`} size={300}>
+      <div className="h"><b>{k.lab}</b><span>{k.s ? `Bitti${pen}` : `${shortDate(k.d)}${k.t ? ` · ${k.t}` : ''}`}</span></div>
       {[['h', 'lh', 0], ['a', 'la', 1]].map(([n, l, i]) => (
-        <div key={n} className={`r${k[n] ? '' : ' tbd'}`}><TeamLink name={k[n]} className="n">{k[n] && <Crest name={k[n]} />}{k[n] || k[l]}</TeamLink><em>{k.s ? k.s[i] : ''}</em></div>
+        <div key={n} className={`r${k[n] ? '' : ' tbd'}${w ? (w === k[n] ? ' win' : ' lose') : ''}`}>
+          <TeamLink name={k[n]} className="n">{k[n] ? <Crest name={k[n]} /> : <span className="q">?</span>}<span>{k[n] || k[l]}</span></TeamLink>
+          <em>{k.s ? k.s[i] : ''}</em>
+        </div>
       ))}
       {fin && <BorderBeam size={100} duration={6} colorFrom="#e8c27a" colorTo="#fff3c4" borderWidth={1.5} />}
     </GlassCard>
   )
 }
 
+const ROUNDS = [['cf', 'Çeyrek final'], ['yf', 'Yarı final'], ['f', 'Final']]
 function Cup() {
   return (
     <svg viewBox="0 0 120 150" aria-hidden="true">
@@ -336,21 +376,33 @@ function Cup() {
 }
 
 function Knockout() {
-  const ko = knockout(), fin = ko.find(k => /final/i.test(k.lab) && !/yarı|çeyrek/i.test(k.lab)), champ = winner(fin)
+  const ko = knockout(), fin = ko.find(k => k.r === 'f'), third = ko.find(k => k.r === '3'), champ = winner(fin)
+  const po = ko.filter(k => k.r === 'po')
   return (
     <section id="eleme" className="band"><div className="wrap">
-      <Head k="Eleme" title="Eleme aşaması" note={ko.length ? null : 'Grup maçları bitince eleme formatı ve eşleşmeler burada açıklanacak.'} />
-      <div className="br2">
-        <div className="col">
-          {ko.length ? ko.map((k, i) => <Tie key={i} k={k} title={k.lab} fin={k === fin} />) : (
-            <GlassCard className="tie"><div className="h"><b>Eşleşmeler</b><span>Açıklanacak</span></div>
-              {Object.keys(TEAMS).map(g => <div key={g} className="r tbd"><span className="n">{gl(g)} temsilcileri</span><em style={{ fontFamily: "Manrope", fontSize: 13, fontWeight: 700 }}>Bekleniyor</em></div>)}
-            </GlassCard>
-          )}
-        </div>
-        <motion.div className="cup" animate={{ y: [0, -8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
-          <Cup /><b>{champ || 'Kupa kimin olacak?'}</b><span>{champ ? 'Turnuva şampiyonu' : `12 takım · 3 grup · ${VENUE}`}</span>
-        </motion.div>
+      <Head k="Eleme" title="Eleme aşaması" note="Grup birincileri ve ikincileri ile play-off galipleri çeyrek finalde. Kazanan bir üst tura çıkar." />
+      <div className="bracket">
+        {ROUNDS.map(([r, name], ci) => (
+          <div className={`bcol c${ci}`} key={r}>
+            <h4>{name}</h4>
+            <div className="bstack">
+              {ko.filter(k => k.r === r).map((k, i) => (
+                <motion.div key={k.lab} className="bwrap" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .1 + ci * .15 + i * .06, duration: .5, ease }}>
+                  <Tie k={k} fin={r === 'f'} />
+                </motion.div>
+              ))}
+              {r === 'f' && (
+                <motion.div className="cup" animate={{ y: [0, -8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
+                  <Cup /><b>{champ || 'Kupa kimin olacak?'}</b><span>{champ ? 'Turnuva şampiyonu 🏆' : `Final · ${VENUE}`}</span>
+                </motion.div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="ko-extra">
+        {third && <div><h4>3.lük maçı</h4><Tie k={third} /></div>}
+        {!!po.length && <div><h4>Play-off</h4><div className="po-list">{po.map(k => <Tie key={k.lab} k={k} compact />)}</div></div>}
       </div>
     </div></section>
   )
