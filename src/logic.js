@@ -35,9 +35,32 @@ export function table(g) {
 }
 
 export const groupDone = g => { const ms = MATCHES.filter(m => m.g == g); return ms.length > 0 && ms.every(m => m.s) }
-export const winner = k => (k && k.s && k.h && k.a && k.s[0] !== k.s[1] ? (k.s[0] > k.s[1] ? k.h : k.a) : null)
-export const knockout = () => KO
-const allMatches = () => [...MATCHES.map(m => ({ ...m, lab: matchLabel(m) })), ...KO.filter(k => k.h && k.a)]
+// Eleme: berabere biten maçta p: [ev, deplasman] penaltı skoruyla kazanan belirlenir
+export const winner = k => {
+  if (!k || !k.s || !k.h || !k.a) return null
+  const [x, y] = k.s
+  if (x !== y) return x > y ? k.h : k.a
+  if (k.p && k.p[0] !== k.p[1]) return k.p[0] > k.p[1] ? k.h : k.a
+  return null
+}
+export const loser = k => { const w = winner(k); return w ? (w === k.h ? k.a : k.h) : null }
+// from: ['ÇF1', 'ÇF2'] olan maçlara önceki turların galibi (loser: true ise mağlubu) otomatik yazılır
+export function knockout() {
+  const by = {}
+  return KO.map(k => {
+    const m = { ...k }
+    if (k.from) {
+      const src = k.from.map(id => by[id])
+      const pick = x => (x ? (k.loser ? loser(x) : winner(x)) : null)
+      const tag = (x, id) => `${x?.lab || id} ${k.loser ? 'mağlubu' : 'galibi'}`
+      m.h = m.h || pick(src[0]); m.a = m.a || pick(src[1])
+      m.lh = m.lh || tag(src[0], k.from[0]); m.la = m.la || tag(src[1], k.from[1])
+    }
+    if (k.id) by[k.id] = m
+    return m
+  })
+}
+const allMatches = () => [...MATCHES.map(m => ({ ...m, lab: matchLabel(m) })), ...knockout().filter(k => k.h && k.a)]
 
 export function scorers() {
   const c = {}
@@ -54,10 +77,15 @@ export function boardMatch() {
 }
 
 export function stats() {
-  const pl = MATCHES.filter(m => m.s)
+  const ko = knockout()
+  const pl = [...MATCHES, ...ko].filter(m => m.s)
   const goals = pl.reduce((s, m) => s + m.s[0] + m.s[1], 0)
+  // Çeyrek finalde 8 takım; çeyrek, yarı final ve finalde elenenler düşülür
+  const left = 8 - ko.filter(k => ['cf', 'yf', 'f'].includes(k.r) && loser(k)).length
+  const stage = !MATCHES.every(m => m.s) ? 'Grup aşaması' : (ko.find(k => k.r !== '3' && !k.s)?.stage || 'Turnuva tamamlandı')
   return {
-    teams: ALL_TEAMS.length, played: pl.length, total: MATCHES.length, goals,
+    teams: ALL_TEAMS.length, played: pl.length, total: MATCHES.length + ko.length, goals, stage,
+    left,
     avg: pl.length ? (goals / pl.length).toFixed(1).replace('.', ',') : '0',
   }
 }
