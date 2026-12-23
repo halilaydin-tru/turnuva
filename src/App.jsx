@@ -340,24 +340,9 @@ function Fixtures() {
 }
 
 /* ---------------- Knockout ---------------- */
-function Tie({ k, fin, compact }) {
-  const w = winner(k)
-  const pen = k.s && k.p ? ` · pen. ${k.p[0]}-${k.p[1]}` : ''
-  return (
-    <GlassCard className={`tie${fin ? ' fin' : ''}${compact ? ' cmp' : ''}`} size={300}>
-      <div className="h"><b>{k.lab}</b><span>{k.s ? `Bitti${pen}` : `${shortDate(k.d)}${k.t ? ` · ${k.t}` : ''}`}</span></div>
-      {[['h', 'lh', 0], ['a', 'la', 1]].map(([n, l, i]) => (
-        <div key={n} className={`r${k[n] ? '' : ' tbd'}${w ? (w === k[n] ? ' win' : ' lose') : ''}`}>
-          <TeamLink name={k[n]} className="n">{k[n] ? <Crest name={k[n]} /> : <span className="q">?</span>}<span>{k[n] || k[l]}</span></TeamLink>
-          <em>{k.s ? k.s[i] : ''}</em>
-        </div>
-      ))}
-      {fin && <BorderBeam size={100} duration={6} colorFrom="#e8c27a" colorTo="#fff3c4" borderWidth={1.5} />}
-    </GlassCard>
-  )
-}
+const shortLab = s => (s || '').replace('Çeyrek final ', 'ÇF').replace('Yarı final ', 'YF')
+const goalList = (sc, t) => { const l = (sc || []).filter(x => x[1] === t); return [...new Set(l.map(x => x[0]))].map(n => ({ n, c: l.filter(x => x[0] === n).length })) }
 
-const ROUNDS = [['cf', 'Çeyrek final'], ['yf', 'Yarı final'], ['f', 'Final']]
 function Cup() {
   return (
     <svg viewBox="0 0 120 150" aria-hidden="true">
@@ -375,35 +360,119 @@ function Cup() {
   )
 }
 
+// Ağaçtaki konumlar (kutunun yüzdesi olarak: x, y)
+const KPOS = { 'ÇF1': [9, 27], 'ÇF2': [9, 79], 'YF1': [29, 53], 'F': [50, 53], 'YF2': [71, 53], 'ÇF3': [91, 27], 'ÇF4': [91, 79] }
+const KW = { cf: 16, yf: 16, f: 18 } // kutu genişliği (%)
+const KLINKS = [['ÇF1', 'YF1'], ['ÇF2', 'YF1'], ['ÇF3', 'YF2'], ['ÇF4', 'YF2'], ['YF1', 'F'], ['YF2', 'F']]
+
+function BNode({ k, i }) {
+  const w = winner(k), [x, y] = KPOS[k.id]
+  return (
+    <div className="kb-pos" style={{ left: `${x - KW[k.r] / 2}%`, top: `${y}%`, width: `${KW[k.r]}%` }}>
+    <motion.div className={`kb-n kb-${k.r}${k.s ? ' done' : ''}`}
+      initial={{ opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: .15 + i * .07, duration: .5, ease }}>
+      {[['h', 'lh', 0], ['a', 'la', 1]].map(([n, l, j]) => (
+        <TeamLink key={n} name={k[n]} className={`kb-t${w ? (w === k[n] ? ' win' : ' lose') : ''}`}>
+          {k[n] ? <Crest name={k[n]} /> : <span className="q">?</span>}
+          <span className="kb-name">{k[n] || shortLab(k[l])}</span>
+          <b className="num">{k.s ? k.s[j] : ''}</b>
+        </TeamLink>
+      ))}
+      {k.p && <i className="kb-pen">pen. {k.p[0]}-{k.p[1]}</i>}
+    </motion.div>
+    </div>
+  )
+}
+
+function Bracket({ ko }) {
+  const by = Object.fromEntries(ko.filter(k => k.id).map(k => [k.id, k]))
+  const fin = by.F, champ = winner(fin)
+  const path = ([a, b]) => {
+    const [x1, y1] = KPOS[a], [x2, y2] = KPOS[b], left = x2 > x1
+    const s = x1 + (left ? 1 : -1) * KW[by[a].r] / 2, e = x2 - (left ? 1 : -1) * KW[by[b].r] / 2, m = (s + e) / 2
+    return `M${s} ${y1}H${m}V${y2}H${e}`
+  }
+  return (
+    <div className="kb glass">
+      <div className="kb-lab" style={{ left: '9%' }}><span className="lf">Çeyrek final</span><span className="ls">ÇF</span></div>
+      <div className="kb-lab" style={{ left: '29%' }}><span className="lf">Yarı final</span><span className="ls">YF</span></div>
+      <div className="kb-lab" style={{ left: '71%' }}><span className="lf">Yarı final</span><span className="ls">YF</span></div>
+      <div className="kb-lab" style={{ left: '91%' }}><span className="lf">Çeyrek final</span><span className="ls">ÇF</span></div>
+      <svg className="kb-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {KLINKS.map(l => <path key={l.join()} d={path(l)} className="kb-l" vectorEffect="non-scaling-stroke" />)}
+        {KLINKS.filter(([a]) => winner(by[a])).map(l => (
+          <motion.path key={'g' + l.join()} d={path(l)} className="kb-l on" vectorEffect="non-scaling-stroke"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .5, duration: .8, ease }} />
+        ))}
+      </svg>
+      <motion.div className="kb-cup" animate={{ y: [0, -6, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}><Cup /></motion.div>
+      <div className="kb-flab">Final</div>
+      {['ÇF1', 'ÇF2', 'YF1', 'F', 'YF2', 'ÇF3', 'ÇF4'].map((id, i) => <BNode key={id} k={by[id]} i={i} />)}
+      <div className={`kb-champ${champ ? ' on' : ''}`}>
+        {champ ? <><span>Şampiyon</span><b>{champ}</b></> : <><span>Kupa kimin olacak?</span><b>{fin.d ? shortDate(fin.d) : 'Final'} · {VENUE}</b></>}
+      </div>
+    </div>
+  )
+}
+
+function KMatch({ k }) {
+  const w = winner(k), done = !!k.s
+  const tag = w && (k.r === 'f' ? 'Şampiyon' : k.r === '3' ? 'Üçüncü' : 'Tur atladı')
+  const side = (n, l) => (
+    <TeamLink name={k[n]} className={`km-t${n === 'a' ? ' r' : ''}${w ? (w === k[n] ? ' win' : ' lose') : ''}`}>
+      <span className="km-c">{k[n] ? <Crest name={k[n]} /> : <span className="q">?</span>}</span>
+      <span className="km-n">{k[n] || k[l]}</span>
+      {tag && w === k[n] && <span className="km-tag">{tag}</span>}
+    </TeamLink>
+  )
+  const gh = done && k.h ? goalList(k.sc, k.h) : [], ga = done && k.a ? goalList(k.sc, k.a) : []
+  return (
+    <GlassCard className={`km${k.r === 'f' ? ' fin' : ''}`} size={320}>
+      <div className="km-top"><b>{k.lab}</b><span className={done ? 'end' : ''}>{done ? 'Maç sonu' : `${longDate(k.d)}${k.t ? ` · ${k.t}` : ''}`}</span></div>
+      <div className="km-row">
+        {side('h', 'lh')}
+        <div className="km-mid">
+          {done ? <b className="num">{k.s[0]}<i>–</i>{k.s[1]}</b> : <b className="num tm">{k.t || 'vs'}</b>}
+          {k.p && <em>Penaltılar {k.p[0]}–{k.p[1]}</em>}
+          {!done && <small>{VENUE}</small>}
+        </div>
+        {side('a', 'la')}
+      </div>
+      {(gh.length > 0 || ga.length > 0) && (
+        <div className="km-g">
+          <ul>{gh.map(g => <li key={g.n}><i>⚽</i>{g.n}{g.c > 1 && <b>×{g.c}</b>}</li>)}</ul>
+          <ul className="r">{ga.map(g => <li key={g.n}>{g.c > 1 && <b>×{g.c}</b>}{g.n}<i>⚽</i></li>)}</ul>
+        </div>
+      )}
+    </GlassCard>
+  )
+}
+
+const KTABS = [['cf', 'Çeyrek final', ['cf']], ['yf', 'Yarı final', ['yf']], ['f', 'Final', ['f', '3']], ['po', 'Play-off', ['po']]]
 function Knockout() {
-  const ko = knockout(), fin = ko.find(k => k.r === 'f'), third = ko.find(k => k.r === '3'), champ = winner(fin)
-  const po = ko.filter(k => k.r === 'po')
+  const ko = knockout()
+  const cur = ko.find(k => k.r !== '3' && k.r !== 'po' && !k.s)?.r || 'f'
+  const [tab, setTab] = useState(cur)
+  const list = ko.filter(k => KTABS.find(t => t[0] === tab)[2].includes(k.r)).sort((a, b) => (a.r === 'f') - (b.r === 'f'))
   return (
     <section id="eleme" className="band"><div className="wrap">
-      <Head k="Eleme" title="Eleme aşaması" note="Grup birincileri ve ikincileri ile play-off galipleri çeyrek finalde. Kazanan bir üst tura çıkar." />
-      <div className="bracket">
-        {ROUNDS.map(([r, name], ci) => (
-          <div className={`bcol c${ci}`} key={r}>
-            <h4>{name}</h4>
-            <div className="bstack">
-              {ko.filter(k => k.r === r).map((k, i) => (
-                <motion.div key={k.lab} className="bwrap" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .1 + ci * .15 + i * .06, duration: .5, ease }}>
-                  <Tie k={k} fin={r === 'f'} />
-                </motion.div>
-              ))}
-              {r === 'f' && (
-                <motion.div className="cup" animate={{ y: [0, -8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
-                  <Cup /><b>{champ || 'Kupa kimin olacak?'}</b><span>{champ ? 'Turnuva şampiyonu 🏆' : `Final · ${VENUE}`}</span>
-                </motion.div>
-              )}
-            </div>
-          </div>
-        ))}
+      <Head k="Eleme" title="Kupaya giden yol" note="Kazanan bir üst tura çıkar. Berabere biten maçta penaltılara gidilir." />
+      <Bracket ko={ko} />
+      <div className="km-head">
+        <h3>Maç merkezi</h3>
+        <div className="flt glass" role="tablist" aria-label="Tur">
+          {KTABS.map(([id, l]) => (
+            <button key={id} type="button" role="tab" aria-selected={tab === id} aria-pressed={tab === id} onClick={() => setTab(id)}>
+              {tab === id && <motion.span layoutId="kpill" className="pill" transition={{ type: 'spring', stiffness: 500, damping: 38 }} />}{l}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="ko-extra">
-        {third && <div><h4>3.lük maçı</h4><Tie k={third} /></div>}
-        {!!po.length && <div><h4>Play-off</h4><div className="po-list">{po.map(k => <Tie key={k.lab} k={k} compact />)}</div></div>}
-      </div>
+      <AnimatePresence mode="wait">
+        <motion.div key={tab} className="km-list" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .3, ease }}>
+          {list.map(k => <KMatch key={k.lab} k={k} />)}
+        </motion.div>
+      </AnimatePresence>
     </div></section>
   )
 }
