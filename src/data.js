@@ -86,6 +86,10 @@ export const KO = [
   { id: 'YF2', r: 'yf', stage: 'Yarı final', lab: 'Yarı final 2', from: ['ÇF3', 'ÇF4'], d: null, t: null, s: null, sc: [] },
   { id: '3', r: '3', stage: 'Üçüncülük maçı', lab: 'Üçüncülük maçı', from: ['YF1', 'YF2'], loser: true, d: null, t: null, s: null, sc: [] },
   { id: 'F', r: 'f', stage: 'Final', lab: 'Final', from: ['YF1', 'YF2'], d: null, t: null, s: null, sc: [] },
+  { id: 'ÇF1', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 1', d: '2026-12-23', t: '19:00', h: 'Gama Spor', a: 'Texas', s: null, sc: [] },
+  { id: 'ÇF2', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 2', d: '2026-12-23', t: '20:00', h: 'Alkolik Bilbao', a: 'AI Madrid', s: null, sc: [] },
+  { id: 'ÇF3', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 3', d: '2026-12-24', t: '19:00', h: 'Turizm 61 FK', a: 'Ottoman', s: null, sc: [] },
+  { id: 'ÇF4', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 4', d: '2026-12-24', t: '20:00', h: 'Mathcelona', a: 'Lojistiko Madrid', s: null, sc: [] },
 ]
 
 // Kadrolar: takım adı → oyuncular. no (forma no), k (kaptan) isteğe bağlı.
