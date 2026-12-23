@@ -78,18 +78,14 @@ export const KO = [
     sc: [['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid'], ['Volkan Yeşilyurt', 'Lojistiko Madrid'], ['Volkan Yeşilyurt', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Osman Emir Kuş', 'Lojistiko Madrid'], ['Mert Karaman', 'Gökbörü'], ['Mert Karaman', 'Gökbörü'], ['Eren Tümkaya', 'Gökbörü'], ['Eren Tümkaya', 'Gökbörü'], ['Sadık Öksüz', 'Gökbörü'], ['Berke Küçük (k.k.)', 'Gökbörü', 'kk']] },
   { lab: 'Play-off 2', r: 'po', stage: 'Play-off', d: '2026-12-20', t: null, h: 'Ottoman', a: 'Haramboll FC', s: [13, 4],
     sc: [['Ömer Ocak', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Vedat Karakuyu', 'Ottoman'], ['Zekeriya Enbiya Demir', 'Ottoman'], ['Ebubekir Burak', 'Ottoman'], ['Ebubekir Burak', 'Ottoman'], ['Ebubekir Burak', 'Ottoman'], ['Ebubekir Burak', 'Ottoman'], ['Ebubekir Burak', 'Ottoman'], ['Mustafa Kaya', 'Haramboll FC'], ['Mustafa Kaya', 'Haramboll FC'], ['Mustafa Kaya', 'Haramboll FC'], ['Buğra Ebiçoğlu', 'Haramboll FC']] },
-  { id: 'ÇF1', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 1', d: null, t: null, h: null, a: null, lh: 'Kura bekleniyor', la: 'Kura bekleniyor', s: null, sc: [] },
-  { id: 'ÇF2', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 2', d: null, t: null, h: null, a: null, lh: 'Kura bekleniyor', la: 'Kura bekleniyor', s: null, sc: [] },
-  { id: 'ÇF3', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 3', d: null, t: null, h: null, a: null, lh: 'Kura bekleniyor', la: 'Kura bekleniyor', s: null, sc: [] },
-  { id: 'ÇF4', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 4', d: null, t: null, h: null, a: null, lh: 'Kura bekleniyor', la: 'Kura bekleniyor', s: null, sc: [] },
-  { id: 'YF1', r: 'yf', stage: 'Yarı final', lab: 'Yarı final 1', from: ['ÇF1', 'ÇF2'], d: null, t: null, s: null, sc: [] },
-  { id: 'YF2', r: 'yf', stage: 'Yarı final', lab: 'Yarı final 2', from: ['ÇF3', 'ÇF4'], d: null, t: null, s: null, sc: [] },
-  { id: '3', r: '3', stage: 'Üçüncülük maçı', lab: 'Üçüncülük maçı', from: ['YF1', 'YF2'], loser: true, d: null, t: null, s: null, sc: [] },
-  { id: 'F', r: 'f', stage: 'Final', lab: 'Final', from: ['YF1', 'YF2'], d: null, t: null, s: null, sc: [] },
   { id: 'ÇF1', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 1', d: '2026-12-23', t: '19:00', h: 'Gama Spor', a: 'Texas', s: null, sc: [] },
   { id: 'ÇF2', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 2', d: '2026-12-23', t: '20:00', h: 'Alkolik Bilbao', a: 'AI Madrid', s: null, sc: [] },
   { id: 'ÇF3', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 3', d: '2026-12-24', t: '19:00', h: 'Turizm 61 FK', a: 'Ottoman', s: null, sc: [] },
   { id: 'ÇF4', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 4', d: '2026-12-24', t: '20:00', h: 'Mathcelona', a: 'Lojistiko Madrid', s: null, sc: [] },
+  { id: 'YF1', r: 'yf', stage: 'Yarı final', lab: 'Yarı final 1', from: ['ÇF1', 'ÇF2'], d: null, t: null, s: null, sc: [] },
+  { id: 'YF2', r: 'yf', stage: 'Yarı final', lab: 'Yarı final 2', from: ['ÇF3', 'ÇF4'], d: null, t: null, s: null, sc: [] },
+  { id: '3', r: '3', stage: 'Üçüncülük maçı', lab: 'Üçüncülük maçı', from: ['YF1', 'YF2'], loser: true, d: null, t: null, s: null, sc: [] },
+  { id: 'F', r: 'f', stage: 'Final', lab: 'Final', from: ['YF1', 'YF2'], d: null, t: null, s: null, sc: [] },
 ]
 
 // Kadrolar: takım adı → oyuncular. no (forma no), k (kaptan) isteğe bağlı.
