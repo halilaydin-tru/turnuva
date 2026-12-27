@@ -11,6 +11,13 @@ React + Vite ile yapılmış turnuva sitesi: puan durumu, fikstür, eleme ve gol
 
 Puan durumu ve gol krallığı otomatik hesaplanır.
 
+## Tahmin ligi ve maçın adamı
+Kurallar `src/tahmin.js`, sunucu `api/oyun.js` içinde. Çalışması için Vercel projesine **Storage > Upstash for Redis** bağlanıp site yeniden yayınlanmalı. Bağlı değilse sayfada "çok yakında" yazar.
+
+- Maçtan **önce** `d` ve `t` alanlarını doldur: tahminler o saatte kapanır.
+- Skoru girince puanlar kendiliğinden hesaplanır, maçın adamı oylaması açılır.
+- Uygunsuz takma adı `src/data.js` içindeki `GIZLI` listesine ekle.
+
 ## Çalıştırmak
 ```
 npm install

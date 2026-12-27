@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence, LayoutGroup, useReducedMotion } from 'framer-motion'
 import { TEAMS, MATCHES, VENUE, TOTAL_TEAMS } from './data.js'
+import Tahmin from './Tahmin.jsx'
 import { BorderBeam, NumberTicker, Marquee, ShineBorder, ScrollProgress, GlassCard } from './magic.jsx'
 import { lineup, INFO, ALL_TEAMS, drawDone, teamReport, table, knockout, winner, loser, gl, matchLabel, scorers, boardMatch, stats, longDate, shortDate, key, toDate } from './logic.js'
 
@@ -111,6 +112,7 @@ function StageCard() {
       </div>
       <p className="bf">{list.some(k => !k.h) && stage === 'Çeyrek final' ? 'Eşleşmeler kurayla belirlenecek · ' : ''}{st.left} takım kupa için yarışıyor · Tarihler yakında</p>
       {list.some(k => !k.h) && stage === 'Çeyrek final' && <a className="nx-btn" href="kura.html">Kura çarkını aç</a>}
+      {list.some(k => k.h && k.a) && <a className="nx-btn" href="#tahmin">Skoru tahmin et</a>}
     </div>
   )
 }
@@ -184,8 +186,8 @@ function Ticker() {
 }
 
 /* ---------------- Nav ---------------- */
-const LINKS = [['puan', 'Puan durumu'], ['fikstur', 'Fikstür'], ['eleme', 'Eleme'], ['gol', 'Gol krallığı']]
-const ROUTES = ['puan', 'fikstur', 'eleme', 'gol']
+const LINKS = [['tahmin', 'Tahmin'], ['puan', 'Puan durumu'], ['fikstur', 'Fikstür'], ['eleme', 'Eleme'], ['gol', 'Gol krallığı']]
+const ROUTES = ['tahmin', 'puan', 'fikstur', 'eleme', 'gol']
 function useRoute() {
   const read = () => { const h = window.location.hash.slice(1); return ROUTES.includes(h) ? h : 'home' }
   const [r, setR] = useState(read)
@@ -209,6 +211,7 @@ function Nav({ on }) {
 }
 
 const PAGE_INFO = {
+  tahmin: ['Tahmin ligi', 'Skoru tahmin et, maçın adamını seç'],
   puan: ['Puan durumu', 'Gruplar, sıralama ve averaj'],
   fikstur: ['Fikstür', 'Tüm maçlar ve sonuçlar'],
   eleme: ['Eleme', 'Eleme aşaması ve kupa'],
@@ -219,7 +222,7 @@ function QuickLinks() {
     <section className="band quick"><div className="wrap">
       <div className="qgrid">
         {ROUTES.map((id, i) => (
-          <motion.a key={id} href={`#${id}`} className="qcard glass" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .3 + i * .08, duration: .6, ease }} whileHover={{ y: -4 }}>
+          <motion.a key={id} href={`#${id}`} className={`qcard glass q-${id}`} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .3 + i * .08, duration: .6, ease }} whileHover={{ y: -4 }}>
             <b>{PAGE_INFO[id][0]}</b>
             <span className="qd">{PAGE_INFO[id][1]}</span>
             <svg className="qa" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -681,6 +684,7 @@ export default function App() {
       <AnimatePresence mode="wait">
         <motion.main key={route} initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -16, filter: 'blur(6px)' }} transition={{ duration: .45, ease }}>
           {route === 'home' && <><Hero /><Ticker /><QuickLinks /></>}
+          {route === 'tahmin' && <><div className="pagetop" /><Tahmin Head={Head} Crest={Crest} /></>}
           {route === 'puan' && <><div className="pagetop" /><Standings /></>}
           {route === 'fikstur' && <><div className="pagetop" /><Fixtures /></>}
           {route === 'eleme' && <><div className="pagetop" /><Knockout /></>}

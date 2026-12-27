@@ -7,6 +7,9 @@
 export const VENUE = 'Üst saha'
 export const TOTAL_TEAMS = 12
 
+// Tahmin liginde sıralamadan gizlenecek takma adlar (uygunsuz isimler için): ['isim1', 'isim2']
+export const GIZLI = []
+
 // [takım adı, renk, logo]
 export const POOL = [
   ['Körfez Spor', '#1f9d4f', 'logos/korfez-spor.png'],
