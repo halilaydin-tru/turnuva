@@ -143,6 +143,7 @@ function Board() {
           </div>
           {isNext && <Countdown at={toDate(m.d, m.t).getTime()} />}
           <div className="bf">{longDate(m.d)} · {m.t} · {VENUE}</div>
+          {isNext && <p className="bf"><a className="nx-btn" href="#tahmin">Skoru tahmin et</a></p>}
         </>}
         <BorderBeam size={140} duration={8} colorFrom="#e8c27a" colorTo="#ff5246" borderWidth={1.5} />
         <BorderBeam size={140} duration={8} delay={4} colorFrom="#ffffff" colorTo="#e3261c" borderWidth={1.5} />
