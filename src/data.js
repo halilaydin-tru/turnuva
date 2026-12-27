@@ -89,8 +89,8 @@ export const KO = [
     sc: [['Halit Karadeniz', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Halit Karadeniz', 'Turizm 61 FK'], ['Enes Birinci', 'Turizm 61 FK'], ['Ebubekir Burak', 'Ottoman'], ['Ebubekir Burak', 'Ottoman']] },
   { id: 'ÇF4', r: 'cf', stage: 'Çeyrek final', lab: 'Çeyrek final 4', d: '2026-12-24', t: '20:00', h: 'Mathcelona', a: 'Lojistiko Madrid', s: [9, 4],
     sc: [['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['Utku Enes Demirer', 'Mathcelona'], ['İsmail Adıyaman', 'Mathcelona'], ['İsmail Adıyaman', 'Mathcelona'], ['Batuhan Turupçu', 'Mathcelona'], ['Batuhan Turupçu', 'Mathcelona'], ['Muhammed Gözel', 'Lojistiko Madrid'], ['Osman Emir Kuş', 'Lojistiko Madrid'], ['Volkan Yeşilyurt', 'Lojistiko Madrid'], ['Kaan Tekin', 'Lojistiko Madrid']] },
-  { id: 'YF1', r: 'yf', stage: 'Yarı final', lab: 'Yarı final 1', from: ['ÇF1', 'ÇF2'], d: '2026-12-30', t: '21:00', s: null, sc: [] },
-  { id: 'YF2', r: 'yf', stage: 'Yarı final', lab: 'Yarı final 2', from: ['ÇF3', 'ÇF4'], d: '2026-12-30', t: '20:00', s: null, sc: [] },
+  { id: 'YF1', r: 'yf', stage: 'Yarı final', lab: 'Yarı final 1', from: ['ÇF1', 'ÇF2'], d: '2026-12-30', t: '20:00', s: null, sc: [] },
+  { id: 'YF2', r: 'yf', stage: 'Yarı final', lab: 'Yarı final 2', from: ['ÇF3', 'ÇF4'], d: '2026-12-30', t: '19:00', s: null, sc: [] },
   { id: '3', r: '3', stage: 'Üçüncülük maçı', lab: 'Üçüncülük maçı', from: ['YF1', 'YF2'], loser: true, d: '2027-01-02', t: '19:00', s: null, sc: [] },
   { id: 'F', r: 'f', stage: 'Final', lab: 'Final', from: ['YF1', 'YF2'], d: '2027-01-02', t: null, s: null, sc: [] },
 ]
