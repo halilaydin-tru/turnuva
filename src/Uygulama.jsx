@@ -3,6 +3,7 @@ import './uygulama.css'
 
 const SEKMELER = [
   ['', 'Ana sayfa', 'M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10'],
+  ['tahmin', 'Tahmin', 'M4 20h16M6 16l9.5-9.5 3 3L9 19H6ZM13 9l3 3'],
   ['puan', 'Puan', 'M4 6h16M4 12h16M4 18h16M9 6v12'],
   ['fikstur', 'Fikstür', 'M4 6h16v14H4ZM4 11h16M8 3v5M16 3v5'],
   ['eleme', 'Eleme', 'M7 4h10v5a5 5 0 0 1-10 0ZM7 6H4c0 3 1 5 4 5M17 6h3c0 3-1 5-4 5M12 14v6M8 20h8'],
